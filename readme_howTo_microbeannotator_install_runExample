@@ -31,6 +31,17 @@ Step 3. conda activate microbeannotator
 Step 4. run the following command from inside the environment microbeannotator
 pip install hmmer==0.1.0
 
+You must have also the following Python Modules installed:
+
+    attrs ==20.3.0
+    biopython ==1.78
+    matplotlib ==3.4.1
+    pandas ==1.2.4
+    psutil ==5.8.0
+    pywget ==3.2
+    requests ==2.25.1
+    seaborn ==0.11.1
+
 
 ############end of Microbe Annotator installation   ###########################################
 
