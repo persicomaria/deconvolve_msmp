@@ -41,8 +41,22 @@ You must have also the following Python Modules installed:
     pywget ==3.2
     requests ==2.25.1
     seaborn ==0.11.1
+recap on requirements and how to install them
+  pip install hmmer==0.1.0
 
-
+  pip3 install wget
+  pip3 install pandas
+  pip3 install matplotlib
+  pip3 install seaborn
+  pip3 install psutil
+  pip3 install attrs
+  pip install wget-py
+  pip install wget
+  pip install camelot-py
+  pip install cv2-py
+  pip3 install bio
+ 
+ history | grep pip
 ############end of Microbe Annotator installation   ###########################################
 
 ########### prepare the Microbe Annotator Database
@@ -54,6 +68,9 @@ Follow the instruction from here:
 #                                                                                                                        
 #     $ conda deactivate   
 
+check if you have installed diamond in the python environment where microbeannotator lives
+
+make a fix in the utility script so that kofam data are retrievable
 ########### start fetching the proteomes of the set of bacteria of interest
 # PREREQUISITES
 # eutils Entrez Direct AND taxonomizr INSTALLED
