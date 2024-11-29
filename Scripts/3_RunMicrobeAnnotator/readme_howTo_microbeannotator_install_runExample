@@ -1,0 +1,140 @@
+
+The following readme file allows the user of Deconvolve tool to encode a set of bacteria of interest 
+as digital microbes. This encoding is mandatory to make possible the application of the Deconvolve workflow.
+Such encoding is a data mining process where the user pursues a kind of digitalization of functional information derived from databases NCBI and KEGG,
+with the final aim to generate a dictionary matrix S suitable to feed the procedure Deconvolve; columns of matrix S is an m x p matrix 
+The S matrix can be seen also as a set of vectors of digital microbes; each bacteria-vector is our representation of the biochemical activity of that bacteria 
+according to the PRMT method and each entry of the vector is the PRMT metabolite score for that bacteria in one column p of our S matrix dictionary. 
+
+
+To assemble an S matrix representative of the microbial consortium the user of Deconvolve tool is interested in the user must prepare a list of all knowns 
+microbial members names plus their NCBI accession numbers. Here an example follows where a list of 12 bacteria of interest is indicated.
+
+########### start Microbe Annotator installation
+go here and follow the instruction: https://github.com/cruizperez/MicrobeAnnotator
+Step 0. install conda (Download Anaconda from https://www.anaconda.com/products/individual and run 
+bash Anaconda-latest-Linux-x86_64.sh and follow the installation instructions.
+Once installed you can run conda -V. You should get the version of conda that you installed.
+
+Step 1. add the conda channels required to install the pre-requisites:
+
+conda config --add channels conda-forge
+conda config --add channels bioconda
+conda config --add channels cruizperez
+
+Step 2. create an environment for MicrobeAnnotator:
+
+conda create -n microbeannotator python=3.7 pip microbeannotator=2.0.5
+
+Step 3. conda activate microbeannotator
+
+Step 4. run the following command from inside the environment microbeannotator
+pip install hmmer==0.1.0
+
+You must have also the following Python Modules installed:
+
+    attrs ==20.3.0
+    biopython ==1.78
+    matplotlib ==3.4.1
+    pandas ==1.2.4
+    psutil ==5.8.0
+    pywget ==3.2
+    requests ==2.25.1
+    seaborn ==0.11.1
+recap on requirements and how to install them
+  pip install hmmer==0.1.0
+
+  pip3 install wget
+  pip3 install pandas
+  pip3 install matplotlib
+  pip3 install seaborn
+  pip3 install psutil
+  pip3 install attrs
+  pip install wget-py
+  pip install wget
+  pip install camelot-py
+  pip install cv2-py
+  pip3 install bio
+ 
+ history | grep pip
+############end of Microbe Annotator installation   ###########################################
+
+########### prepare the Microbe Annotator Database
+
+Follow the instruction from here:
+################## end for the Microbe Annotator Database setup  ###############################
+                                                                                                                      
+# To deactivate an active environment, use                                                                               
+#                                                                                                                        
+#     $ conda deactivate   
+
+check if you have installed diamond in the python environment where microbeannotator lives
+
+make a fix in the utility script so that kofam data are retrievable
+########### start fetching the proteomes of the set of bacteria of interest
+# PREREQUISITES
+# eutils Entrez Direct AND taxonomizr INSTALLED
+# Instructions here: https://www.ncbi.nlm.nih.gov/books/NBK179288/
+# sh -c "$(wget -q https://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/install-edirect.sh -O -)"
+# sudo apt install ncbi-entrez-direct
+
+Here the set of bacteria of interest in a tabular form; the table is derived from pag 13 of pdf version of publication "A defined commensal consortium elicits
+CD8 T cells and anti-cancer immunity", at https://doi.org/10.1038/s41586-019-0878-z :
+The table has been make editable by using the online tool https://www.onlineocr.net/
+It is available in xlsx format at 
+https://github.com/persicomaria/deconvolve_msmp/blob/main/Data/TanoueTablePag13byOCRtool.xlsx
+
+Let's start from the row 29 of the xlsx file where we find the scientific name for the bacterial strain
+Parabacteroides distasonis ATCC 8503   	
+We need to fetch the proteome of this strain; it is possible to retrieve the proteome of a bacterial strain 
+by using the NCBI tools EUTILS; esearch, one software tool belonging to the NCBI suite EUTILS, requires the "taxon id"
+to query the NCBI database "Protein" and fetch the proteome related to bacterial strain 
+"Parabacteroides distasonis ATCC 8503"
+
+This line of R code using the R package "taxonomizr", allows the user to obtain the taxon id associated to "Parabacteroides distasonis ATCC 8503"
+ getId('Parabacteroides distasonis ATCC 8503',"/media/maria/T7\ Shield/accessionTaxa.sql")
+[1] "435591"
+
+the code line that follows requires some explanation; it is extracted from the perl script "getProteomeFromNCBI.pl" 
+and represents the system call for the eutils function "esearch" with the "taxon id" as main parameter;
+ inside the perl script, the taxon id is stored inside the variable $keyForEUTIL.
+`esearch -db "protein" -query $keyForEUTIL | efetch -format fasta > $out_file`;
+
+Given that we know that Parabacteroides distasonis ATCC 8503 has ncbi taxon id 435591,
+ then we have all the information to fetch the corresponding proteome from NCBI Protein database
+`esearch -db "protein" -query 435591 | efetch -format fasta > out_proteome_file_435591`;  
+
+
+By continuing with row 31 of the xlsx file at
+ https://github.com/persicomaria/deconvolve_msmp/blob/main/Data/TanoueTablePag13byOCRtool.xlsx
+we notice that "taxonomizr" is not able to give us the corresponding ncbi taxon id; it might be a case of mispelled scientific
+ name so we need a manual search at https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi to make the hypothesis that 
+the authors refer to Parabacteroides gordonii MS-1 = DSM 23371; by providing taxonomizr with this information,
+ we are able to get the ncbi taxon id of Parabacteroides gordonii MS-1 = DSM 23371.
+
+getId('Parabacteroides gordonii MS-1 = DSM 23371',"/media/maria/T7\ Shield/accessionTaxa.sql")
+[1] "1203610"
+
+getId('Parabacteroides goldsteinii DSM 19448 = WAL 12034',"/media/maria/T7\ Shield/accessionTaxa.sql")
+[1] "927665"
+
+It is of some worth sometime to consider Uniprot as a valid alternative for the process of fetching the proteomes of
+ bacterial strains of interest; in this case you can use the UPO protein identifier; for the aforementioned 
+Parabacteroides goldsteinii DSM 19448 = WAL 12034, the proteome of this strain in Uniprot is available at
+https://www.uniprot.org/proteomes/UP000033047 
+
+
+perl getProteomeFromNCBI.pl tanoue.list &
+
+Here the chain of scripts to automatize as much possible all the process
+ (consider that some manual refinement might be necessary especially 
+in case of mispelling of the scientific names of the bacterial strains in the source resource.)
+
+library(readxl)
+extras_target_QSexperiment26April2024 <- read_xlsx(path = "./newtargetCommunity.xlsx")
+extras_target_QSexperiment26April2024.df <- as.data.frame(extras_target_QSexperiment26April2024)
+head(extras_target_QSexperiment26April2024.df)
+
+setwd("~/deconvolve_newgithub/SMATaa/")
+
+library("taxonomizr")
