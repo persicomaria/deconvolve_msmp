@@ -1,0 +1,43 @@
+##### Sunday 30-6-24
+create input of 16 taxon ids from file tmp1.xlsx (AGORA 773 mapped to ncbi taxon ids )
+
+./getProteomeFromNCBI.pl input.ncbi.txids.all.fusobacteriumInAgora773
+
+LOCAL TEST ON MY LAPTOP:
+# at metacentrum module add conda-modules-py37
+conda activate microbeannotator
+
+
+(microbeannotator) maria@maria-Precision-5540:~$ mkdir annotatedAGORA773
+
+mkdir results.microbeannotator
+microbeannotator -i output.592010.fasta -d /media/maria/T7\ Shield/MicrobeAnnotator_DB/ -o results.microbeannotator -m diamond -p 1 -t 2
+#### Monday 1-7-24
+from my external hard disk :/media/maria/T7 Shield$      rsync -avuz ./MicrobeAnnotator_DB/* mariap3636@skirit.metacentrum.cz:/storage/brno2/home/mariap3636/MICROBEANNO>
+### Tue 2-7-24
+2024-07-02 11:59:48,464 [INFO]: MicrobeAnnotator has finished succefully!
+(microbeannotator) (BOOKWORM)mariap3636@skirit:/mnt/storage-brno12-cerit/share/310000-SCI/999990-rcxag/Projects/1_Internal/1_MethodDevelopment/Deconvolve/Results/microb>
+
+### ? Wed 3-7-24
+module add mambaforge
+mamba activate microbeannotator
+WRONG ! microbeannotator -i output.469617.fasta output.469618.fasta output.556264.fasta output.1278306.fasta -d /storage/brno2/home/mariap3636/MICROBEANNOTATOR/microbeA>
+  microbeannotator -i output.469617.fasta output.469618.fasta output.556264.fasta output.1278306.fasta -d /storage/brno2/home/mariap3636/MICROBEANNOTATOR/microbeAnnotat>
+  microbeannotator -i output.457405.fasta output.469602.fasta output.469604.fasta output.469621.fasta -d /storage/brno2/home/mariap3636/MICROBEANNOTATOR/microbeAnnotato>
+
+### Thurs 4-7-24 testing interactive session and $(ls *.fasta) in test dir
+ (BOOKWORM)mariap3636@skirit:/mnt/storage-brno12-cerit/share/310000-SCI/999990-rcxag/Projects/1_Internal/1_MethodDevelopment/Deconvolve/Results/microbeAnnotatorTesting/>
+qsub: waiting for job 3052994.pbs-m1.metacentrum.cz to start
+qsub: job 3052994.pbs-m1.metacentrum.cz ready
+qsub: job 3052994.pbs-m1.metacentrum.cz ready
+
+(BOOKWORM)mariap3636@kirke59:~$ module add mambaforge
+(base) (BOOKWORM)mariap3636@kirke59:~$ mamba activate microbeannotator
+(microbeannotator) (BOOKWORM)mariap3636@kirke59:~$ pwd
+/storage/plzen1/home/mariap3636
+(microbeannotator) (BOOKWORM)mariap3636@kirke59:~$ cd /mnt/storage-brno12-cerit/share/310000-SCI/999990-rcxag/Projects/1_Internal/1_MethodDevelopment/Deconvolve/Results>
+
+from interactive session
+(microbeannotator) (BOOKWORM)mariap3636@kirke59:/mnt/storage-brno12-cerit/share/310000-SCI/999990-rcxag/Projects/1_Internal/1_MethodDevelopment/Deconvolve/Results/micro>
+
+
