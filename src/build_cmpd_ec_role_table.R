@@ -1,3 +1,21 @@
+# creating new version of the function grabbing the information anyway
+safe_QueryBrenda <- function(brenda_tbl, ec) {
+  res <- tryCatch({
+    QueryBrenda(brenda_tbl, EC = ec)
+  }, error = function(e) {
+    message("Error querying BRENDA for EC ", ec, ": ", e$message)
+    return(NULL)
+  })
+  
+  # Handle empty results too
+  if (is.null(res) || length(res) == 0) {
+    message("The EC number ", ec, " is not in the BRENDA DB")
+    return(NULL)
+  }
+  
+  return(res[[1]])
+}
+
 
 # Main function to build compound-KO-role-confidence table from ec_map
 safe_kegg_get <- function(entry_id, retries = 3, wait_sec = 5) {
