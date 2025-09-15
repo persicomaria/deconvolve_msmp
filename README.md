@@ -54,3 +54,13 @@ save(cmpd_ko_role_table_combined, file="cmpd_ko_role_table_combined_version_with
 
 
 ## Derive the S matrix
+### source
+```r
+source("./src/build_metabPRMTsco_spe_Smatrix.R")
+```
+### main developer
+persicomaria
+
+### parameters
+
+### example
