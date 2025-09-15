@@ -1,3 +1,23 @@
+#library(data.table)
+#library(stringr)
+# helper: extract C/G IDs from one side string
+.extract_cg_ids <- function(side_str) {
+if (is.na(side_str) || !nzchar(side_str)) return(character())
+unique(stringr::str_extract_all(side_str, "(?:C|G)\\d{5}")[[1]])
+}
+
+# helper: detect direction and split equation
+.split_equation <- function(eq) {
+if (grepl("\\s<=>\\s", eq)) {
+parts <- strsplit(eq, "\\s<=>\\s", perl = TRUE)[[1]]
+list(dir = "reversible", left = parts[1], right = parts[2])
+} else if (grepl("\\s=>\\s", eq)) {
+parts <- strsplit(eq, "\\s=>\\s", perl = TRUE)[[1]]
+list(dir = "forward", left = parts[1], right = parts[2])
+} else {
+list(dir = "unknown", left = NA_character_, right = NA_character_)
+}
+}
 
 #' Load KEGG KGML-derived pathway direction priors
 #' @param file path to `reaction_mapformula.lst`
