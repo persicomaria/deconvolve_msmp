@@ -103,8 +103,53 @@ source("./load_pathway_prior.R")
 kgml_prior_dt <- load_pathway_prior("./data/reaction_mapformula.lst")
 
 setkey(kgml_prior_dt, Reaction_ID)
+str(kgml_prior_dt)
+#Classes ‘data.table’ and 'data.frame':  16168 obs. of  8 variables:
+# $ Reaction_ID    : chr  "R00005" "R00005" "R00005" "R00005" ...
+# $ Pathway_ID     : chr  "1100" "1110" "1120" "220" ...
+# $ Equation       : chr  "C01010 <=> C00011" "C01010 <=> C00011" "C01010 <=> C00011" "C01010 => C00011" ...
+# $ Direction      : chr  "reversible" "reversible" "reversible" "forward" ...
+# $ Left_Str       : chr  "C01010" "C01010" "C01010" "C01010" ...
+# $ Right_Str      : chr  "C00011" "C00011" "C00011" "C00011" ...
+# $ Left_Compounds :List of 16168
+#  ..$ : chr "C01010"
+#  ..$ : chr "C01010"
+#  ..$ : chr "C01010"
+#  ..$ : chr "C01010"
+#  ..$ : chr "C01010"
+#  ..$ : chr "C06033"
+#  ..$ : chr "C06033"
+#  ..$ : chr "C06033"
+#  ..$ : chr "C00022"
+#  ..$ : chr "C00027"
+#....
+#$ Right_Compounds:List of 16168
+#  ..$ : chr "C00011"
+#  ..$ : chr "C00011"
+#  ..$ : chr "C00011"
+#  ..$ : chr "C00011"
+#  ..$ : chr "C00011"
+#  ..$ : chr "C00022"
+#  ..$ : chr "C00022"
+#  ..$ : chr "C00022"
+#  ..$ : chr "C06033"
+#  ..$ : chr "C00007"
+#  ..$ : chr "C00007"
+#  ..$ : chr "C00031"
+#...
+# ..$ : chr  "C04732" "C00255"
+#  ..$ : chr "C05422"
+#  ..$ : chr "C05422"
+#  ..$ : chr "C05956"
+#  ..$ : chr "C00427"
+#  ..$ : chr "C02161"
+#  ..$ : chr "C02161"
+#  ..$ : chr  "C05324" "C00170"
+#  ..$ : chr "C05324"
+#  ..$ : chr  "C05324" "C00170"
+# .. [list output truncated]
+# - attr(*, ".internal.selfref")=<externalptr> 
 
-##
 ```
 
 
