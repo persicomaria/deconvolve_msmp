@@ -28,7 +28,10 @@ load("./Data/kegg_rxn_dt.rdata")
 
 load("./Data/kgml_prior_dt.rdata")
 
- cmpd_ko_role_table_list <- list()
+# a toy input
+ECs_missing<-c("2.7.1.36","2.7.1.185","4.1.1.3")
+
+cmpd_ko_role_table_list <- list()
 for (i in ECs_missing) {
     
   result <- tryCatch({
@@ -52,9 +55,24 @@ for (i in ECs_missing) {
 cmpd_ko_role_table_combined <- rbindlist(cmpd_ko_role_table_list, fill = TRUE)
 
 save(cmpd_ko_role_table_combined, file="cmpd_ko_role_table_combined_version_with_pathways.rdata")
-
+tail(cmpd_ko_role_table_combined)
+#          EC Compound      Role Confidence                 Source Reaction_ID
+#      <char>   <char>    <char>     <char>                 <char>      <char>
+#1:  2.7.1.36   C00008   product       high kegg_enzyme & kegg_rxn      R02245
+#2:  2.7.1.36   C01107   product       high kegg_enzyme & kegg_rxn      R02245
+#3: 2.7.1.185   C00418 substrate       high kegg_enzyme & kegg_rxn      R10779
+#4: 2.7.1.185   C00002 substrate       high kegg_enzyme & kegg_rxn      R10779
+#5: 2.7.1.185   C20847   product       high kegg_enzyme & kegg_rxn      R10779
+#6: 2.7.1.185   C00008   product       high kegg_enzyme & kegg_rxn      R10779
+#   Stoichiometry
+#           <num>
+#1:             1
+#2:             1
+#3:            -1
+#4:            -1
+#5:             1
+#6:             1
 ```
-
 
 ## Derive the S matrix
 ### source
