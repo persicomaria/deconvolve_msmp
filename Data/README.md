@@ -41,6 +41,45 @@ save(brenda_tbl, file="brenda_tbl.rdata")
 ```
 
 # How to derive data structure kegg_compounds_df_exp
+```r
+
+
+# Load required libraries
+library(data.table)
+#library(brendaDb)
+library(KEGGREST)
+library(stringr)
+
+get_kegg_compound_table<-function() {
+  compound_list1 <- keggList("compound")  # cpd:C00001 → "ATP"
+  compound_list2 <- keggList("glycan")
+  compound_dt <- data.table(
+    compound_id = c(names(compound_list1),names(compound_list2)),
+    name = c(tolower(trimws(unname(compound_list1))),tolower(trimws(unname(compound_list2))))
+  )
+  return(compound_dt)
+}
+
+
+expand_kegg_compound_synonyms <- function(kegg_compounds_df) {
+  library(data.table)
+  compound_dt <- as.data.table(kegg_compounds_df)
+  compound_dt[, synonym := strsplit(name, ";\\s*")]
+  compound_dt <- compound_dt[, .(synonym = unlist(synonym)), by = compound_id]
+  compound_dt[, norm_synonym := tolower(gsub("[^a-zA-Z0-9]", "", synonym))]
+  return(compound_dt)
+}
+
+### assembling important data structures to perform the analysis ###
+#kegg_cmpds <- get_kegg_compound_table()
+#save(kegg_cmpds, file="kegg_cmpds.rdata")
+load(file="kegg_cmpds.rdata")
+
+
+kegg_compounds_df_exp<-expand_kegg_compound_synonyms(kegg_cmpds)
+#save(kegg_compounds_df_exp, file="kegg_compounds_df_exp.rdata")
+```
+
 
 # How to derive data structure kegg_rxn_dt
 
