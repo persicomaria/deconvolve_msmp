@@ -1,4 +1,9 @@
 
+create_name_to_cid_lookup <- function(expanded_df) {
+  lookup_vec <- setNames(expanded_df$compound_id, expanded_df$norm_synonym)
+  return(lookup_vec)
+}
+
 #ECs - is a vector of unique EC numbers in the sample of interest
 #brenda_tbl - to be downloaded from Brenda db or using BrendaDb library
 #kegg_compounds_df_exp - a data table with kegg compounds and glycans and synonyms
