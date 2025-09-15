@@ -6,15 +6,12 @@ source("./src/build_cmpd_ec_role_table.R")
 ### main developer
 ebudin
 ### parameters
-
-
-
-#ECs - is a vector of unique EC numbers in the sample of interest
-#brenda_tbl - to be downloaded from Brenda db or using BrendaDb library
-#kegg_compounds_df_exp - a data table with kegg compounds and glycans and synonyms
-#kegg_rxn_dt - prepared table of kegg reactions
-#pathway_prior_dt -  pathway reaction map formula
-#verbose = TRUE if information neede
+- **ECs** - is a vector of unique EC numbers in the sample of interest
+- **brenda_tbl** - to be downloaded from Brenda db or using BrendaDb library
+- **kegg_compounds_df_exp** - a data table with kegg compounds and glycans and synonyms
+- **kegg_rxn_dt** - prepared table of kegg reactions
+- **pathway_prior_dt** - pathway reaction map formula
+- **verbose = TRUE** - if information needed
 
 ### example
 
