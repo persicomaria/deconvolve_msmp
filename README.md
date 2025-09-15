@@ -19,6 +19,12 @@ ebudin
 ### example
 
 ```r
+### build the cmpd_ko_role_table ###
+library(httr)
+library(xml2)
+library(KEGGREST)
+
+
 load("./Data/KeggReactions.rda")
 load("./Data/brenda_tbl.rdata")
 load("./Data/kegg_rxn_dt.rdata")
