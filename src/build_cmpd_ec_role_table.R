@@ -1,4 +1,15 @@
 
+# Main function to build compound-KO-role-confidence table from ec_map
+safe_kegg_get <- function(entry_id, retries = 3, wait_sec = 5) {
+  for (i in seq_len(retries)) {
+    result <- tryCatch(keggGet(entry_id), error = function(e) NULL)
+    if (!is.null(result) && length(result) > 0 && !is.null(result[[1]])) return(result[[1]])
+    Sys.sleep(wait_sec)
+  }
+  return(NULL)
+}  
+
+
 create_name_to_cid_lookup <- function(expanded_df) {
   lookup_vec <- setNames(expanded_df$compound_id, expanded_df$norm_synonym)
   return(lookup_vec)
