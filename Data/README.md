@@ -39,9 +39,7 @@ str(brenda_tbl)
 save(brenda_tbl, file="brenda_tbl.rdata")
 
 ```
-## Usage
-```r
-```
+
 # How to derive data structure kegg_compounds_df_exp
 
 # How to derive data structure kegg_rxn_dt
@@ -96,6 +94,8 @@ head(kegg_rxn_dt)
 ```
 
 # How to derive data structure kgml_prior_dt
+
+```r
 load("./data/reaction_mapformula.lst")
 library(data.table)
 
@@ -105,3 +105,6 @@ kgml_prior_dt <- load_pathway_prior("./data/reaction_mapformula.lst")
 setkey(kgml_prior_dt, Reaction_ID)
 
 ##
+```
+
+
