@@ -1,11 +1,11 @@
-### Derive the EMM matrix
-## source
+## Derive the EMM matrix
+### source
 ```r
 source("./src/build_cmpd_ec_role_table.R")
 ```
-## main developer
+### main developer
 ebudin
-## parameters
+### parameters
 
 
 
@@ -16,7 +16,7 @@ ebudin
 #pathway_prior_dt -  pathway reaction map formula
 #verbose = TRUE if information neede
 
-## example
+### example
 
 ```r
 load("./Data/KeggReactions.rda")
@@ -53,4 +53,4 @@ save(cmpd_ko_role_table_combined, file="cmpd_ko_role_table_combined_version_with
 ```
 
 
-### Derive the S matrix
+## Derive the S matrix
