@@ -46,8 +46,59 @@ save(brenda_tbl, file="brenda_tbl.rdata")
 
 # How to derive data structure kegg_rxn_dt
 
+```r
+load("./data/KeggReactions.rda")
+library("stringr")
+
+source("./src/derive_kegg_rxn_dt.R")
+colnames(kegg_rxn_dt)
+#[1] "EC"                 "Reaction_ID"        "Equation"          
+#[4] "Is_Unidirectional"  "Left_Compounds"     "Left_Coefficients" 
+#[7] "Right_Compounds"    "Right_Coefficients"
+
+dim(kegg_rxn_dt)
+#[1] 12115     8
+head(kegg_rxn_dt)
+#       EC Reaction_ID
+#     <char>      <char>
+#1: 3.6.1.10      R00001
+#2: 1.18.6.1      R00002
+#3:  3.6.1.1      R00004
+#4: 3.5.1.54      R00005
+#5:  2.2.1.6      R00006
+#6: 4.1.3.17      R00008
+ #                                                                          Equation
+#                                                                             <char>
+#1:                                               C00404 + n C00001 <=> (n+1) C02174
+#2: 16 C00002 + 16 C00001 + 8 C00138 <=> 8 C05359 + 16 C00009 + 16 C00008 + 8 C00139
+#3:                                                     C00013 + C00001 <=> 2 C00009
+#4:                                          C01010 + C00001 <=> 2 C00011 + 2 C00014
+#5:                                                     C00900 + C00011 <=> 2 C00022
+#6:                                                              C06033 <=> 2 C00022
+#   Is_Unidirectional       Left_Compounds Left_Coefficients
+#              <lgcl>               <list>            <list>
+#1:             FALSE               C00404                 1
+#2:             FALSE C00002,C00001,C00138          16,16, 8
+#3:             FALSE        C00013,C00001               1,1
+#4:             FALSE        C01010,C00001               1,1
+#5:             FALSE        C00900,C00011               1,1
+#6:             FALSE               C06033                 1
+#               Right_Compounds Right_Coefficients
+#                        <list>             <list>
+#1:                   <list[0]>          <list[0]>
+#2: C05359,C00009,C00008,C00139         8,16,16, 8
+#3:                      C00009                  2
+#4:               C00011,C00014                2,2
+#5:                      C00022                  2
+#6:                      C00022                  2
+
+
+```
+
 # How to derive data structure kgml_prior_dt
+load("./data/reaction_mapformula.lst")
 library(data.table)
+
 source("./load_pathway_prior.R")
 kgml_prior_dt <- load_pathway_prior("./data/reaction_mapformula.lst")
 
