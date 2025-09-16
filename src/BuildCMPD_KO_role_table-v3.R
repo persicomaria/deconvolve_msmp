@@ -1,5 +1,5 @@
 #setwd("Y:/000020-Shares/999990-rcxag/Projects/1_Internal/1_MethodDevelopment/deconvolve_FULLvignette-main/DataRR")
-
+#setwd(~/deconvolve_github_persicomaria/SMATpipeline/EMM_lab/)
 # Load required libraries
 library(data.table)
 library(brendaDb)
@@ -545,17 +545,17 @@ build_cmpd_ec_role_table <- function(
 ### assembling important data structures to perform the analysis ###
 #kegg_cmpds <- get_kegg_compound_table()
 #save(kegg_cmpds, file="kegg_cmpds.rdata")
-load(file="kegg_cmpds.rdata")
+load(file="./data/kegg_cmpds.rdata")
 
 #kegg_compounds_df_exp<-expand_kegg_compound_synonyms(kegg_cmpds)
 #save(kegg_compounds_df_exp, file="kegg_compounds_df_exp.rdata")
-load(file="kegg_compounds_df_exp.rdata")
+load(file="./data/kegg_compounds_df_exp.rdata") # kegg_cmpds.rdata
 
 # upload the kegg reactions table (created in step XXXX)
 
-load("/run/user/1000/gvfs/smb-share:server=ces-hsm.cerit-sc.cz,share=export/home/40822/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/KeggReactions.rda")
+#load("/run/user/1000/gvfs/smb-share:server=ces-hsm.cerit-sc.cz,share=export/home/40822/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/KeggReactions.rda")
 #load("Y:/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/KeggReactions.rda")
-
+load("./data/KeggReactions.rda")
 kegg_reactions_list<-all_kegg$Reaction_info
 kegg_rxn_dt <- rbindlist(lapply(kegg_reactions_list, function(entry) {
   if (is.null(entry$ENZYME) || is.null(entry$EQUATION)) return(NULL)
@@ -603,7 +603,7 @@ names(ec_map)<-c("KO","EC")
 ec_map$KO<-gsub("ko:","",ec_map$KO)
 ec_map$EC<-gsub("ec:","",ec_map$EC)
 save(ec_map, file="ec_map.rdata")
-load(file="ec_map.rdata")
+load(file="./data/ec_map.rdata")
 
 
 #grab the Enzymes
@@ -642,7 +642,7 @@ tmp
 brenda_tbl <- ReadBrenda(tmp)
 
 save(brenda_tbl, file="brenda_tbl.rdata")
-load(file="brenda_tbl.rdata")
+load(file="./data/brenda_tbl.rdata")
 
 ### alternatively
 #1) Manually download the TXT after accepting the license:
