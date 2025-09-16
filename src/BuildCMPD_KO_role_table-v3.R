@@ -653,8 +653,8 @@ load(file="./data/brenda_tbl.rdata")
 
 
 ## getting pathway reaction map formula ##
-kgml_prior_dt <- load_pathway_prior("/run/user/1000/gvfs/smb-share:server=ces-hsm.cerit-sc.cz,share=export/home/40822/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/reaction_mapformula.lst")
-#kgml_prior_dt <- load_pathway_prior("Y:/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/reaction_mapformula.lst")
+#kgml_prior_dt <- load_pathway_prior("/run/user/1000/gvfs/smb-share:server=ces-hsm.cerit-sc.cz,share=export/home/40822/000020-Shares/999990-rcxag/Projects/2_Infrastructure/1_Bioinformatics/Tools/16S_PRMT/DATABASE_202505/reaction_mapformula.lst")
+kgml_prior_dt <- load_pathway_prior("./data/reaction_mapformula.lst")
 setkey(kgml_prior_dt, Reaction_ID)
 
 
