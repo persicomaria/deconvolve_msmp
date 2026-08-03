@@ -42,29 +42,32 @@ The msmp repository is part of a broader ecosystem of repositories dedicated to 
 The foundation of this work is the development of embedding strategies that represent microbial
 community programs derived from metagenomic samples. These embeddings are inferred from
 cohort studies including both healthy individuals and patients diagnosed with CRC. The msmp repository describe all the workflows and the data required to build such embeddings, once the fundamental biological question and the input data addressing this question have been identified by the user.
-
 ```mermaid
+%%{init: {'themeVariables': { 'fontSize': '22px' }}}%%
 flowchart LR
 
-A["<span style='font-size: 16px;'>The questions we want to address:<br/>1) Which are the required changes in a healthy person's gut microbiome to become sick (CRC)?<br/>2) Can we generalise?<br/>3) Which are the metabolites involved in the trajectory toward the CRC disease?<br/>4) Which are the undetectable microbial strains that might play a functional role in the trajectory toward the CRC disease?</span>"]
+A["The questions we want to address:<br/>1) Which are the required changes in a healthy person's gut microbiome to become sick (CRC)?<br/>2) Can we generalise?<br/>3) Which are the metabolites involved in the trajectory toward the CRC disease?<br/>4) Which are the undetectable microbial strains that might play a functional role in the trajectory toward the CRC disease?"]
 
-A --> B1["<span style='font-size: 25px;'>Identification of a good fit cohort study (criteria: compositional data and metadata available)</span>"]
+A --> B1["Identification of a good fit cohort study (criteria: compositional data and metadata available)"]
 
-A --> B2["<span style='font-size: 25px;'>Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available)</span>"]
+A --> B2["Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available)"]
 
-B1 --> C["<span style='font-size: 25px;'>Definition of strains resolution strategy</span>"]
+B1 --> C["Definition of strains resolution strategy"]
 
-B2 --> C["<span style='font-size: 25px;'>Definition of strains resolution strategy</span>"]
+B2 --> C["Definition of strains resolution strategy"]
 
-C --> D["<span style='font-size: 25px;'>Definition of data mining strategy for getting proteomes<br/>of cohort study individuals' microbial consortia</span>"]
+C --> D["Definition of data mining strategy for getting proteomes<br/>of cohort study individuals' microbial consortia"]
 
-D --> E["<span style='font-size: 25px;'>Definition of functional annotation strategy for annotation of proteomes<br/>(how to derive bags of KOs)</span>"]
+D --> E["Definition of functional annotation strategy for annotation of proteomes<br/>(how to derive bags of KOs)"]
 
-E --> F["<span style='font-size: 25px;'>Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)</span>"]
+E --> F["Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)"]
 
-F --> G["<a href='https://github.com/sumberovak/SmatGenerating' target='_blank' style='font-size:20px;'>SmatGenerating Repository</a>"]
+E --> G["<a href='[https://github.com/sumberovak/SmatGenerating](https://github.com/sumberovak/SmatGenerating)' target='_blank'><b>SmatGenerating Repository</b></a>"]
 
-G --> H["<span style='font-size: 25px;'>Microbe specific metabolic potential<br/>Microbiome person specific metabolic potential</span>"]
+G --> H["Microbe specific metabolic potential<br/>Microbiome person specific metabolic potential"]
+
+%% Custom styling to make Box A larger with extra space
+style A padding:30px,stroke-width:2px
 ```
 ---
 
