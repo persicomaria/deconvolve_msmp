@@ -46,27 +46,26 @@ cohort studies including both healthy individuals and patients diagnosed with CR
 ```mermaid
 flowchart LR
 
-A[The questions we want to address\n: 1)which are the required changes in an healthy person's gut microbiome to become sick (CRC)\n
-2)can we generalise\n3)which are the metabolites involved in the trajectory toward the CRC disease\4)wich are the undetectable microbial strains that might play a functional role in the trajectory toward the CRC disease]
+A["The questions we want to address:<br/>1) Which are the required changes in a healthy person's gut microbiome to become sick (CRC)?<br/>2) Can we generalise?<br/>3) Which are the metabolites involved in the trajectory toward the CRC disease?<br/>4) Which are the undetectable microbial strains that might play a functional role in the trajectory toward the CRC disease?"]
 
-A --> B1[Identification of a good fit cohort study (criteria: compositional data and metadata available) ]
+A --> B1["Identification of a good fit cohort study (criteria: compositional data and metadata available)"]
 
-A --> B2[Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available) ]
+A --> B2["Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available)"]
 
-B1 --> C[Definition of strains resolution strategy]
+B1 --> C["Definition of strains resolution strategy"]
 
-B2 --> C[Definition of strains resolution strategy]
+B2 --> C["Definition of strains resolution strategy"]
 
-C --> D[Definition of data mining strategy for getting proteomes\n of cohort study individuals' microbial consortia]
+C --> D["Definition of data mining strategy for getting proteomes<br/>of cohort study individuals' microbial consortia"]
 
-D --> E[Definition of functional annotation strategy for annotation of proteomes\n (how to derive bags of KOs)]
+D --> E["Definition of functional annotation strategy for annotation of proteomes<br/>(how to derive bags of KOs)"]
 
-E --> F[Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)]
+E --> F["Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)"]
 
-E --> G[\url{https://github.com/sumberovak/SmatGenerating}]
+E --> G["SmatGenerating Repository"]
+click G "[https://github.com/sumberovak/SmatGenerating](https://github.com/sumberovak/SmatGenerating)" "Open Repository"
 
-G --> H[Microbe specific metabolic potential\n Microbiome person specific metabolic potential]
-```
+G --> H["Microbe specific metabolic potential<br/>Microbiome person specific metabolic potential"]
 
 ---
 
