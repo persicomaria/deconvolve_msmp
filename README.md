@@ -3,7 +3,7 @@ Maria Persico, Eva Budinska, Katerina Sumberova
 2026-08-03
 
 
-> A comprehensive R workflow for individual-level and cohort-level derivation of microbiome-metabolome embeddings in healthy status and colorectal cancer; it relies on derivation of S matrix dictionary of microbial programs as prerequisite (see <a href="https://github.com/sumberovak/SmatGenerating" target="_blank"><b>SmatGenerating Repository</b></a>).
+> A comprehensive R workflow for individual-level and cohort-level derivation of `microbiome-metabolome embeddings` in healthy status and colorectal cancer; it relies on derivation of S matrix dictionary of microbial programs as prerequisite (see <a href="https://github.com/sumberovak/SmatGenerating" target="_blank"><b>SmatGenerating Repository</b></a>).
 
 > [!NOTE]
 > The S matrix dictionary of microbial programs has been modeled, inspired by the PRMT method developed by Larsen *et al*. (see <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3348665/" target="_blank"><b>LarsenEtAll</b></a>).
@@ -21,7 +21,7 @@ Maria Persico, Eva Budinska, Katerina Sumberova
 
 # Scientific motivation
 
-Representing metagenomic samples in a way suitable for application of sparsity-based models is the methodological question that has driven the development of this repository. Microbial communities embeddings enable:
+Representing metagenomic samples in a way suitable for application of sparsity-based models (deconvolution) is the methodological question that has driven the development of this repository. We named our way to model person specific human gut microbiome `digitalised metagenomic samples`,see main figure of this readme file. Our microbial communities embeddings enable:
 
 - characterization of metabolic heterogeneity across patients;
 - comparison of functional microbial states;
@@ -29,20 +29,18 @@ Representing metagenomic samples in a way suitable for application of sparsity-b
 - modelling of transitions between metabolic states.
 
 
-Using the **SmatGenerating** framework, microbial gene content is transformed into latent metabolic embeddings representing patient-specific metabolic programs.
-see \url{https://github.com/sumberovak/SmatGenerating}.
-
-
 
 # Dataset
 
-This repository derive embeddings like representations for metagenomics samples belonging to the **Wirbel colorectal cancer cohort** using the framework presented at \url{https://github.com/sumberovak/SmatGenerating}.
+This repository show how to derive `embeddings representations` for metagenomics samples belonging to the **Wirbel colorectal cancer cohort** .
 
 # Repository ecosystem for the whole project
-The msmp repository is part of a broader ecosystem of repositories dedicated to computational frameworks based on low-rank representation matrices to identify microbial metabolites and bacterial communities involved in colorectal cancer (CRC) initiation and progression.
+The `msmp repository` is part of a broader ecosystem of repositories dedicated to computational frameworks based on low-rank representation matrices to identify microbial metabolites and bacterial communities involved in colorectal cancer (CRC) initiation and progression.
 The foundation of this work is the development of embedding strategies that represent microbial
 community programs derived from metagenomic samples. These embeddings are inferred from
-cohort studies including both healthy individuals and patients diagnosed with CRC. The msmp repository describe all the workflows and the data required to build such embeddings, once the fundamental biological question and the input data addressing this question have been identified by the user.
+cohort studies including both healthy individuals and patients diagnosed with CRC.
+The user or the explorer of this github repository will have for sure some scientific questions of interest; this `msmp repository` and the sister repository `SmatGenerating`, describe all the workflows and the data required to build `digitalised metagenomic samples` from any cohort dataset of interest for the user of this repository.
+
 ```mermaid
 %%{init: {'themeVariables': { 'fontSize': '22px' }}}%%
 flowchart LR
@@ -78,6 +76,8 @@ If you use this repository, please cite
 Maria Persico, Eva Budinska, Katerina Sumberova
 2026-07-21
 - ONCOBIOME project
+- <a href="https://bioinfo-recetox.github.io/projects/" target="_blank"><b>IB2: Integrative Bioinformatics and Biostatistics</b></a>).
+
 - (paper reference)
 
 ---
