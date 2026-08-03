@@ -48,24 +48,23 @@ flowchart LR
 
 A["<span style='font-size: 16px;'>The questions we want to address:<br/>1) Which are the required changes in a healthy person's gut microbiome to become sick (CRC)?<br/>2) Can we generalise?<br/>3) Which are the metabolites involved in the trajectory toward the CRC disease?<br/>4) Which are the undetectable microbial strains that might play a functional role in the trajectory toward the CRC disease?</span>"]
 
-A --> B1["<span style='font-size: 15px;'>Identification of a good fit cohort study (criteria: compositional data and metadata available)</span>"]
+A --> B1["<span style='font-size: 25px;'>Identification of a good fit cohort study (criteria: compositional data and metadata available)</span>"]
 
-A --> B2["<span style='font-size: 15px;'>Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available)</span>"]
+A --> B2["<span style='font-size: 25px;'>Identification of a good fit set of bacterial strains to be probed (criterion: metadata and supporting literature partially available)</span>"]
 
-B1 --> C["<span style='font-size: 15px;'>Definition of strains resolution strategy</span>"]
+B1 --> C["<span style='font-size: 25px;'>Definition of strains resolution strategy</span>"]
 
-B2 --> C["<span style='font-size: 15px;'>Definition of strains resolution strategy</span>"]
+B2 --> C["<span style='font-size: 25px;'>Definition of strains resolution strategy</span>"]
 
-C --> D["<span style='font-size: 15px;'>Definition of data mining strategy for getting proteomes<br/>of cohort study individuals' microbial consortia</span>"]
+C --> D["<span style='font-size: 25px;'>Definition of data mining strategy for getting proteomes<br/>of cohort study individuals' microbial consortia</span>"]
 
-D --> E["<span style='font-size: 15px;'>Definition of functional annotation strategy for annotation of proteomes<br/>(how to derive bags of KOs)</span>"]
+D --> E["<span style='font-size: 25px;'>Definition of functional annotation strategy for annotation of proteomes<br/>(how to derive bags of KOs)</span>"]
 
-E --> F["<span style='font-size: 15px;'>Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)</span>"]
+E --> F["<span style='font-size: 25px;'>Definition of data mining strategy to map orthology to biochemistry (KOs to CHEMICAL REACTIONS)</span>"]
 
-E --> G["<span style='font-size: 16px; font-weight: bold;'>SmatGenerating Repository</span>"]
-click G "[https://github.com/sumberovak/SmatGenerating](https://github.com/sumberovak/SmatGenerating)" "Open Repository" _blank
+F --> G["<a href='https://github.com/sumberovak/SmatGenerating' target='_blank' style='font-size:20px;'>SmatGenerating Repository</a>"]
 
-G --> H["<span style='font-size: 15px;'>Microbe specific metabolic potential<br/>Microbiome person specific metabolic potential</span>"]
+G --> H["<span style='font-size: 25px;'>Microbe specific metabolic potential<br/>Microbiome person specific metabolic potential</span>"]
 ```
 ---
 
