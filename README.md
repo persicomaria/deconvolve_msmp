@@ -1,26 +1,27 @@
 # MICROBIOME (PERSON) SPECIFIC METABOLIC POTENTIAL
 Maria Persico, Eva Budinska, Katerina Sumberova
 2026-08-03
-> A comprehensive R workflow for individual-level and cohort-level derivation of microbiome-metabolome embeddings in healthy status and
-colorectal cancer;
+
+
+> A comprehensive R workflow for individual-level and cohort-level derivation of microbiome-metabolome embeddings in healthy status and colorectal cancer; it relies on derivation of S matrix dictionary of microbial programs as prerequisite (see <a href="https://github.com/sumberovak/SmatGenerating" target="_blank"><b>SmatGenerating Repository</b></a>).
 
 > [!NOTE]
-> this repository is hyperlinked with **SmatGenerating** framework that is the repository explaining how to derive the S matrix dictionary of microbial programs.
-> the S matrix dictionary has been modeled inspired by PRMT method from Larsen at all.
-> Thanks to this modeling strategy the microbial gene content (bacterium specific) is transformed into a bacterium specific latent metabolic embeddings.
->
-> For technical details see \url{https://github.com/sumberovak/SmatGenerating}
-
+> The S matrix dictionary of microbial programs has been modeled, inspired by the PRMT method developed by Larsen *et al*. (see <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3348665/" target="_blank"><b>LarsenEtAll</b></a>).
+> Thanks to our implementation of the PRMT method, the microbial gene content (bacterium-specific) is transformed into a bacterium-specific latent metabolic embeddings.
+> The PRMT method makes a number of assumptions:
+> 1. It assumes that the relative abundance of genes for a unique enzyme function in a metagenomic sequence is proportionate to the relative abundance of expressed functional proteins.
+> 2. PRMT assumes the rate of a reaction is proportionate to the amount of enzyme, and not to the concentrations of reactant or product.
+> 3. PRMT assumes that the gut person-specific microbiome-metabolome can be modeled as a well-mixed reaction, disregarding compartmentalization of metabolites and activities within individual bacteria.
+> 4. All unique enzyme functions annotated to a set of metagenomes are compared to reference databases of enzyme reactions (KEGG) to infer the set of metabolites present.
 
 <p align="center">
   <!-- Main paper figure goes here -->
-  <img src="figures/overviewEmbeddings.png" width="950"/>
+  <img src="figures/overviewEmbeddings.png" width="950" alt="Overview of microbial embeddings workflow"/>
 </p>
 
 # Scientific motivation
 
-Representing metagenomic samples in a way suitable for application of sparcity based models is the methodological question that has driven the development of this repository. Microbial communities embeddings enable:
-
+Representing metagenomic samples in a way suitable for application of sparsity-based models is the methodological question that has driven the development of this repository. Microbial communities embeddings enable:
 
 - characterization of metabolic heterogeneity across patients;
 - comparison of functional microbial states;
