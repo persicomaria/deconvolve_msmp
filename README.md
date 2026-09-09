@@ -85,7 +85,7 @@ flowchart TB
         AB --> AC
     end
 ```
-## MANUSCRIPT CODE/DATA MAP
+## MANUSCRIPT CODE MAP; MANUSCRIPT DATA MAP
 1. Obtain publicly available species-level compositional profiles for CRC and healthy samples.
 2. Compile the microbial species occurring across the cohort.
 3. Search for corresponding strain-level models in AGORA.
@@ -96,7 +96,7 @@ flowchart TB
 8. Construct the KO-by-strain matrix.
 9. Construct the metabolome matrix (M).
 10. Construct the bacterial metabolic-potential matrix (S).
-11. Identify the microbial programs successfully represented in the realized (S) matrix.
+11. Identify the microbial programs successfully represented in the realized (S) matrix.[View S matrix used for CRC reconstruction framework ](Data/newSmatrix18Sept2025YesFilterForLowCurrencyMetabNoDupl.rda)
 12. Return to the species-level relative-abundance vector for each sample (see 1.).
 Translate the observed species into the curated strain identifiers using the (Excel) mapping table.
 13. Compute COMMON, the intersection between the mapped strain identifiers and the columns available in (S).
@@ -108,7 +108,7 @@ The microbial-program dictionary used as input to the simulation experiments was
 
 Bacterial KEGG organism codes were retrieved and used to query the genomic component of KEGG. For each organism code, the associated KEGG Orthology identifiers were collected programmatically. The resulting organism-to-KO reference was converted into a KO-by-organism matrix and processed through the same downstream matrix-construction logic used to derive the metabolome matrix and bacterial metabolic-potential matrix.
 
-The final output of this branch is \(S_{\mathrm{simulation}}\), whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
+The final output of this branch is $\(S_{\mathrm{simulation}}\)$, whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
 
 ```mermaid
 flowchart TB
