@@ -15,12 +15,13 @@ These microbial-community embeddings enable:
 
 ## Input-generation workflows
 
-This repository documents two related input-generation workflows:
+This repository documents two input-generation workflows:
 
-1. construction of a microbial-program dictionary representative of a CRC-associated microbiome cohort and its association with observed relative-abundance profiles; and
-2. construction of the KEGG-derived metabolic-potential matrix used as the microbial-program dictionary in the simulation experiments.
-
-The simulation experiments themselves are described in a separate repository. Here, the simulation branch ends with derivation of its input matrix,
+1. construction of a microbial-program dictionary representative of a CRC-associated microbiome cohort and its association with observed relative-abundance profiles;
+   
+2. construction of the KEGG-derived metabolic-potential matrix used as the microbial-program dictionary in the simulation experiments. The relative-abundance profiles
+here are synthetic community. The generation of synthetic communities, construction of the simulation scenarios, and evaluation criteria are described at [View manuscript v1](https://zenodo.org/records/22546032).
+The implementation of the simulation experiments themselves are described in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/CohortLevelAnalysis/0_CohortLevelDeconvolution.R)). Here, the simulation branch ends with derivation of its input matrix,
 $S_{\mathrm{simulation}}$.
 
 ## CRC-associated cohort dictionary
