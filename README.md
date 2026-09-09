@@ -58,19 +58,16 @@ flowchart TB
     end
 
     subgraph APPLY["7. Association with cohort abundances"]
-        B --> T["Read each sample abundance vector"]
-        K --> U["Map observed species to curated strain identifiers"]
-        T --> U
+        X --> Y["Align abundances with available programs"]
+        Y --> Z["Compute each community profile: d = S_COMMON × w_COMMON"]
 
-        U --> V["Mapped strain abundances"]
-        S --> W["Columns actually available in S"]
-        V --> X["COMMON = mapped strains ∩ columns of S"]
-        W --> X
+        Z --> AA["CRC sample d vectors"]
+        Z --> AB["Healthy sample d vectors"]
 
-        X --> Y["Align abundance vector with matched columns of S"]
-        Y --> Z["Compute target profile d = S_COMMON × a_COMMON"]
-        Z --> AA["CRC target-profile matrix"]
-        Z --> AB["Healthy target-profile matrix"]
+        AA --> AC["Matrix D = [d₁, ..., dₙ] of community-level metabolic profiles"]
+        AB --> AC
+
+        AC --> AD["Input suitable for the chosen computational experimental design"]
     end
 
     subgraph KEGG["Simulation input: KEGG-derived microbial programs"]
@@ -82,7 +79,8 @@ flowchart TB
         BF --> BG["Construct metabolic-potential matrix S_simulation"]
     end
 
-    BG --> BH["Input microbial-program dictionary for simulation experiments"]
+        AD --> AE["CRC-cohort computational input"]
+        BH --> BI["Simulation computational input"]
 ```
 
 ## CRC-associated cohort dictionary
