@@ -204,7 +204,7 @@ and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvign
 > 
 ## Authors
 
-Persico, M., De Canditis, D., & Budinska, E.
+Persico, M. & Budinska, E.
 
 Last updated: 2026-09-09
 
@@ -223,10 +223,6 @@ Persico, M., De Canditis, D., & Budinska, E. (2026). *microbiomeDeconvolution: r
 
 MIT
 
-
-## License
-
-MIT
 
 
 
