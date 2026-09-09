@@ -49,11 +49,14 @@ flowchart TB
         G --> J["Curated species-to-strain mapping"]
         I --> J
         J --> K["Excel mapping table"]
+        K -.-> DB["Optional: organize species and strains in an SQLite database"]
+        EX["Optional hypothesis-testing layer: Extra taxa set"] -.-> DB
     end
 
     subgraph BUILD["3–6. Cohort microbial-program construction"]
         direction TB
         K --> L["Proteome acquisition"]
+        DB -.-> L
         L --> M["Proteome functional annotation"]
         M --> N["KO-by-strain matrix"]
         N --> O["Metabolome matrix M"]
