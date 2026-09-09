@@ -2,258 +2,170 @@
 
 ## Scientific motivation
 
-This repository addresses the methodological problem of representing metagenomic samples in a form suitable for sparsity-based modelling and microbial-community deconvolution.
+Representing metagenomic samples in a form suitable for sparsity-based modelling and microbial-community deconvolution is the methodological question that motivated this repository.
 
-We refer to these representations as **digitalised metagenomic samples**. Each sample is represented by its estimated metabolic potential, obtained by combining the relative abundances of its microbial members with a dictionary of organism-specific metabolic programs.
+We refer to these representations as **digitalised metagenomic samples**. Each sample is represented by a target metabolic profile obtained by combining its microbial relative-abundance vector with a dictionary of organism-specific metabolic programs.
 
 These microbial-community embeddings enable:
 
-* characterization of metabolic heterogeneity across individuals;
-* comparison of functional microbial states;
-* interpretation of disease-associated metabolic programs;
-* sparse reconstruction of microbial communities;
-* modelling of transitions between metabolic states.
+- characterization of metabolic heterogeneity across individuals;
+- comparison of functional microbial states;
+- interpretation of disease-associated metabolic programs; and
+- modelling of transitions between metabolic states.
 
-## Empirical input-generation pipeline
+## Input-generation workflows
 
-### Assembly of a microbial-program dictionary representative of a CRC-associated microbiome cohort
+This repository documents two related input-generation workflows:
 
-The empirical workflow consists of the following steps:
+1. construction of a microbial-program dictionary representative of a CRC-associated microbiome cohort and its association with observed relative-abundance profiles; and
+2. construction of the KEGG-derived metabolic-potential matrix used as the microbial-program dictionary in the simulation experiments.
 
-1. Obtain publicly available species-level compositional profiles for CRC and healthy samples.
-2. Compile the microbial species occurring across the cohort.
-3. Search for corresponding strain-level models in AGORA.
-4. Resolve ambiguous species-to-strain matches through a biocuration-guided best-match strategy.
-5. Export the curated species-to-strain mapping as an Excel table.
-6. Use the selected strain identifiers to acquire their proteomes.
-7. Functionally annotate the acquired proteomes.
-8. Construct the KO-by-strain matrix.
-9. Construct the metabolome matrix \(M\).
-10. Construct the bacterial metabolic-potential matrix \(S\).
-11. Identify the microbial programs successfully represented in the realized \(S\) matrix.
-12. Return to the species-level relative-abundance vector for each sample.
-13. Translate the observed species into the curated strain identifiers using the Excel mapping table.
-14. Compute `COMMON`, the intersection between the mapped strain identifiers and the columns available in \(S\).
-15. Construct the sample-specific target metabolic profile.
-
-For sample \(j\), the target metabolic profile is calculated as
-
-$$
-\mathbf d_j =
-\mathbf S_{[:,C_j]}
-\mathbf a_{[C_j,j]},
-$$
-
-where \(C_j\) is the set of microbial programs shared by the mapped sample composition and the successfully constructed columns of \(S\).
-
-The `COMMON` operation is therefore a technical feasibility filter rather than a biocuration step. It retains only organisms that:
-
-* have a curated species-to-strain mapping;
-* have an available proteome;
-* were successfully functionally annotated; and
-* are represented by a column in the realized \(S\) matrix.
-
-## Simulation input-generation and robustness-evaluation pipeline
-
-The simulation workflow was designed to evaluate the reconstruction method under controlled conditions in which the ground-truth microbial composition was known.
-
-The workflow consists of the following steps:
-
-1. Retrieve bacterial KEGG organism identifiers.
-2. Retrieve the KEGG Orthology identifiers associated with each organism.
-3. Construct a KEGG-derived dictionary of organism-specific functional programs.
-4. Construct the KO-by-organism matrix.
-5. Construct the corresponding metabolome matrix \(M\).
-6. Construct the bacterial metabolic-potential matrix \(S\).
-7. Select ground-truth organisms from the complete microbial dictionary.
-8. Generate simulated relative abundances for the selected organisms.
-9. Combine their metabolic programs and relative abundances to generate a target metabolic profile.
-10. Reconstruct the target profile under alternative admissibility scenarios:
-
-    * ground-truth taxa only;
-    * the complete microbial dictionary;
-    * the complete dictionary after removal of all ground-truth taxa;
-    * removal of the ground-truth taxa and organisms lying within progressively broader Euclidean-distance neighbourhoods in metabolic space.
-11. Calculate the approximation error for each reconstruction.
-12. Compare the reconstructed and ground-truth taxonomic compositions.
-13. Record the number of replicates for which a valid reconstruction remains possible.
-
-These experiments test whether a target metabolic state can be recovered when the taxa that generated it are absent from the admissible microbial dictionary. They therefore characterize both reconstruction robustness and taxonomic non-identifiability arising from functional redundancy.
-
-See the associated methodological record:
-
-[Persico, De Canditis, and Budinska — microbiomeDeconvolution](https://doi.org/10.5281/zenodo.22546032)
+The simulation experiments themselves are described in a separate repository. Here, the simulation branch ends with derivation of its input matrix, \(S_{\mathrm{simulation}}\).
 
 ## Workflow overview
 
 ```mermaid
 flowchart TB
-    subgraph EMP["Empirical CRC-cohort workflow"]
-        A["Public species-level compositional profiles"] --> B["Compile cohort species"]
-        B --> C["Search species against AGORA"]
-        C --> D{"Candidate strain models"}
-
-        D -->|None| E["Leave species unmapped"]
-        D -->|One| F["Accept available strain"]
-        D -->|Multiple| G["Biocuration-guided strain selection"]
-
-        G --> H["Select intestinally plausible strain"]
-        F --> I["Curated species-to-strain mapping"]
-        H --> I
-        I --> J["Excel mapping table"]
-
-        J --> K["Proteome acquisition"]
-        K --> L["Proteome functional annotation"]
-        L --> M["KO-by-strain matrix"]
-        M --> N["Metabolome matrix M"]
-        N --> O["Metabolic-potential matrix S"]
-        O --> P["Realized microbial-program dictionary"]
-
-        A --> Q["Read sample relative-abundance vector"]
-        J --> R["Translate species into curated strain identifiers"]
-        Q --> R
-        R --> S["Mapped strain abundances"]
-
-        S --> T["COMMON: mapped strains intersect columns of S"]
-        P --> T
-        T --> U["Align abundances with available programs"]
-        U --> V["Compute target profile: d = SCOMMON × aCOMMON"]
+    subgraph DATA["1. Public compositional data"]
+        A["Public CRC cohort and sample identifiers"] --> B["Species-level relative-abundance profiles"]
+        B --> C["Compile species occurring in the cohort"]
     end
 
-    subgraph EXTRA["Optional empirical hypothesis testing"]
-        W["User-defined Extra taxa"] --> X{"Hypothesized role"}
-        X -->|Native| Y["Putative physiological gut strains"]
-        X -->|Perturbation| Z["Potential invading or ectopic strains"]
-        Y --> AA["Initialize at zero abundance"]
-        Z --> AA
-        AA --> AB["Augment admissible microbial dictionary"]
+    subgraph MAP["2. Species-to-strain mapping"]
+        C --> D["Search species against AGORA models"]
+        D --> E{"Candidate strain models"}
+        E -->|None| F["Leave species unmapped"]
+        E -->|One| G["Accept available strain"]
+        E -->|Multiple| H["Biocuration-guided selection"]
+        H --> I["Select intestinally plausible strain"]
+        G --> J["Curated species-to-strain mapping"]
+        I --> J
+        J --> K["Excel mapping table"]
     end
 
-    P --> AB
-    V --> AC["Empirical deconvolution"]
-    AB --> AC
-    AC --> AD["Evaluate Extra-taxon selection and inferred abundance"]
+    subgraph BUILD["3–6. Cohort microbial-program construction"]
+        K --> L["Proteome acquisition"]
+        L --> M["Proteome functional annotation"]
+        M --> N["KO-by-strain matrix"]
+        N --> O["Metabolome matrix M"]
+        O --> P["Bacterial metabolic-potential matrix S"]
 
-    subgraph SIM["Simulation workflow"]
-        BA["Bacterial KEGG organism identifiers"] --> BB["Retrieve organism-specific KOs"]
-        BB --> BC["KO-by-organism matrix"]
-        BC --> BD["Metabolome matrix M"]
-        BD --> BE["Simulation metabolic-potential matrix S"]
-        BE --> BF["Complete microbial dictionary"]
-
-        BF --> BG["Select ground-truth taxa"]
-        BG --> BH["Simulate relative abundances"]
-        BH --> BI["Generate target metabolic profile"]
-
-        BF --> BJ{"Define admissible reconstruction dictionary"}
-        BG --> BJ
-
-        BJ -->|Ground truth only| BK["Retain generating taxa"]
-        BJ -->|Complete dictionary| BL["Allow all taxa"]
-        BJ -->|Remove ground truth| BM["Allow alternative taxa only"]
-        BJ -->|Distance threshold| BN["Remove ground truth and metabolic neighbours"]
-
-        BK --> BO["Reconstruct target profile"]
-        BL --> BO
-        BM --> BO
-        BN --> BO
-        BI --> BO
-
-        BO --> BP["Calculate approximation error"]
-        BO --> BQ["Compare recovered taxonomic composition"]
-        BO --> BR["Record valid reconstruction count"]
+        L -.-> Q["Record unavailable proteomes"]
+        M -.-> R["Record failed or incomplete annotations"]
+        Q --> S["Realizable set of microbial programs"]
+        R --> S
+        P --> S
     end
+
+    subgraph APPLY["7. Association with cohort abundances"]
+        B --> T["Read each sample abundance vector"]
+        K --> U["Map observed species to curated strain identifiers"]
+        T --> U
+
+        U --> V["Mapped strain abundances"]
+        S --> W["Columns actually available in S"]
+        V --> X["COMMON = mapped strains ∩ columns of S"]
+        W --> X
+
+        X --> Y["Align abundance vector with matched columns of S"]
+        Y --> Z["Compute target profile d = S_COMMON × a_COMMON"]
+        Z --> AA["CRC target-profile matrix"]
+        Z --> AB["Healthy target-profile matrix"]
+    end
+
+    subgraph KEGG["Simulation input: KEGG-derived microbial programs"]
+        BA["Retrieve bacterial KEGG organism codes"] --> BB["Query KEGG genomic records"]
+        BB --> BC["Retrieve KOs associated with each organism"]
+        BC --> BD["Assemble organism-to-KO reference"]
+        BD --> BE["Construct KO-by-organism matrix"]
+        BE --> BF["Construct metabolome matrix M_simulation"]
+        BF --> BG["Construct metabolic-potential matrix S_simulation"]
+    end
+
+    BG --> BH["Input microbial-program dictionary for simulation experiments"]
 ```
 
-## Extra taxa
+## CRC-associated cohort dictionary
 
-To accommodate uncertainty in the taxonomic resolution of publicly available compositional data, the empirical deconvolution workflow allows users to augment the admissible microbial dictionary with hypothesized strains.
+The empirical workflow begins with publicly available species-level compositional profiles. Species occurring in the cohort are mapped to strain-level AGORA models. When several AGORA strains match the same species, a biocuration-guided selection procedure is used to identify the strain considered most compatible with the human intestinal environment.
 
-These strains may represent:
+The resulting Excel mapping table precedes all functional program construction. It supplies the strain identifiers used for proteome acquisition, functional annotation, KO-matrix construction, metabolome-matrix construction and, finally, construction of the bacterial metabolic-potential matrix \(S\). [See how sample abundances are associated with the realized \(S\) matrix.](#sample-to-s-association)
 
-* putative native members of an individual’s intestinal microbiota; or
-* an external ecological perturbation, such as the introduction of oral-cavity-derived pathobionts into the intestinal community.
 
-The hypothesized strains are initialized at zero relative abundance before reconstruction and are referred to as **Extra taxa**.
+## KEGG-derived simulation input
 
-The algorithmic treatment of an Extra taxon can be evaluated according to:
+The microbial-program dictionary used as input to the simulation experiments was constructed independently of the CRC-cohort biocuration workflow.
 
-1. whether the strain is selected by the reconstruction procedure;
-2. the magnitude of the reconstructed relative abundance assigned to it; and
-3. whether the resulting solution is consistent with established biological knowledge, including known CRC-associated bacterial drivers.
+Bacterial KEGG organism codes were retrieved and used to query the genomic component of KEGG. For each organism code, the associated KEGG Orthology identifiers were collected programmatically. The resulting organism-to-KO reference was converted into a KO-by-organism matrix and processed through the same downstream matrix-construction logic used to derive the metabolome matrix and bacterial metabolic-potential matrix.
 
-Failure to select an Extra taxon does not demonstrate its biological absence. It indicates only that the strain was not required to reconstruct the target metabolic profile under the tested dictionary, model and constraints.
-
-Extra taxa are not used in the simulation experiments. In simulations, ground-truth taxa and their metabolic neighbours are instead deliberately removed from the admissible dictionary to evaluate reconstruction robustness and taxonomic non-identifiability.
+The final output of this branch is \(S_{\mathrm{simulation}}\), whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
 
 ## Starting datasets and resources
 
-1. **Wirbel et al. CRC cohort**
-
-   Wirbel J. et al. *Meta-analysis of fecal metagenomes reveals global microbial signatures that are specific for colorectal cancer.*
+1. **Wirbel et al. CRC cohort**  
+   Wirbel J. et al. *Meta-analysis of fecal metagenomes reveals global microbial signatures that are specific for colorectal cancer.*  
    DOI: [10.1038/s41591-019-0406-6](https://doi.org/10.1038/s41591-019-0406-6)
 
-2. **GMHI 2020 species-level abundance resource**
-
-   Gupta V.K. et al. *A predictive index for health status using species-level gut microbiome profiling.*
+2. **GMHI 2020 species-level abundance resource**  
+   Gupta V.K. et al. *A predictive index for health status using species-level gut microbiome profiling.*  
    Repository: [GMHI_2020](https://github.com/jaeyunsung/GMHI_2020/)
 
-3. **AGORA**
+3. **AGORA human gut microbial reconstructions**
+   Magnúsdóttir S. et al. *Generation of genome-scale metabolic reconstructions for 773 members of the human gut microbiota.*
+   DOI: [10.1038/nbt.3703](https://doi.org/10.1038/nbt.3703)
+   (This release for AGORA strain-level genome-scale metabolic reconstructions were used for species-to-strain mapping in the empirical cohort workflow.)
 
-   AGORA strain-level genome-scale metabolic reconstructions were used to map species-level compositional data to candidate microbial strains.
+4. **KEGG Orthology and genome annotation resource**  
 
-4. **KEGG**
+   Kanehisa M. et al. KEGG as a reference resource for gene and protein annotation.
+   DOI: 10.1093/nar/gkv1070
+   KEGG organism identifiers and their associated KO annotations were used to construct the microbial-program dictionary supplied to the simulation experiments.
 
-   KEGG organism identifiers and organism-specific KEGG Orthology annotations were used to construct the microbial dictionary employed in the simulation experiments.
+<a id="sample-to-s-association"></a>
 
-   KEGG release used in the current repository: **2023**.
+> [!NOTE]
+> Because proteome acquisition or functional annotation may fail for some selected strains, the realized \(S\) matrix can contain fewer organisms than the curated mapping table.
+>
+> Each observed sample is therefore associated with \(S\) using
+>
+> \[
+> C_j =
+> \{\text{mapped strains in sample }j\}
+> \cap
+> \{\text{columns available in }S\},
+> \]
+>
+> followed by
+>
+> \[
+> \mathbf d_j =
+> \mathbf S_{[:,C_j]}
+> \mathbf a_{[C_j,j]}.
+> \]
+>
+> Here, \(\mathbf a_j\) is the relative-abundance vector of sample \(j\), \(C_j\) is represented by `COMMON` in the implementation, and \(\mathbf d_j\) is the resulting target metabolic profile.
 
-## Repository organization
-
-```text
-workflows/
-├── crc_cohort/
-│   ├── 01_compositional_data/
-│   ├── 02_species_to_strain_mapping/
-│   ├── 03_proteome_acquisition/
-│   ├── 04_functional_annotation/
-│   ├── 05_ko_matrix/
-│   ├── 06_metabolome_matrix/
-│   ├── 07_metabolic_potential_matrix/
-│   └── 08_sample_program_association/
-│
-└── simulation/
-    ├── 01_kegg_organism_identifiers/
-    ├── 02_organism_ko_profiles/
-    ├── 03_ko_matrix/
-    ├── 04_metabolome_matrix/
-    ├── 05_metabolic_potential_matrix/
-    ├── 06_simulated_communities/
-    └── 07_robustness_experiments/
-```
-
-Code shared by the empirical and simulation workflows should be stored under `src/common/`. Workflow-specific scripts should remain under the corresponding workflow directory.
 
 ## Authors
 
-Maria Persico
-Eva Budinska
+Persico, M., De Canditis, D., & Budinska, E.
 
 Last updated: 2026-09-09
 
 ## Funding
 
-* ONCOBIOME project
-* [IB2: Integrative Bioinformatics and Biostatistics](https://bioinfo-recetox.github.io/projects/)
+- ONCOBIOME project
+- [IB2: Integrative Bioinformatics and Biostatistics](https://bioinfo-recetox.github.io/projects/)
 
 ## Citation
 
 If you use this repository, please cite:
 
-Persico, M., De Canditis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. https://doi.org/10.5281/zenodo.22546032
+Persico, M., De Canditis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. [https://doi.org/10.5281/zenodo.22546032](https://doi.org/10.5281/zenodo.22546032)
 
 ## License
 
 MIT
+
 
 
