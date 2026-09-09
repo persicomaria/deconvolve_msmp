@@ -4,7 +4,7 @@
 
 Representing metagenomic samples in a form suitable for sparsity-based modelling and microbial-community deconvolution is the methodological question that motivated this repository.
 
-We refer to these representations as **digitalised metagenomic samples**. Each sample is represented by a target metabolic profile obtained by combining its microbial relative-abundance vector with a dictionary of organism-specific metabolic programs.
+We refer to these representations as **digitalised metagenomic samples**. Each sample is represented by an *in silico* metabolic profile obtained by combining its microbial relative-abundance vector with a dictionary of organism-specific metabolic programs.
 
 These microbial-community embeddings enable:
 
