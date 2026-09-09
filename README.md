@@ -106,7 +106,7 @@ Translate the observed species into the curated strain identifiers using the (Ex
 13. Compute COMMON, the intersection between the mapped strain identifiers and the columns available in (S).
 14. Construct the sample-specific metabolic profile.
 
-## Manuscript–code map and manuscript–data map according to mermaid blocks
+## Manuscript–code map and manuscript–data map according to Mermaid flowchart
 
 1. **Public compositional data**
 
