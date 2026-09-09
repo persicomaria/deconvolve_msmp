@@ -113,14 +113,46 @@ The final output of this branch is $\(S_{\mathrm{simulation}}\)$, whose columns 
 
 ```mermaid
 flowchart TB
-    A["Retrieve bacterial KEGG organism codes"] --> B["Query KEGG genomic records"]
-    B --> C["Retrieve KOs associated with each organism"]
-    C --> D["Assemble organism-to-KO reference"]
-    D --> E["Construct KO-by-organism matrix"]
-    E --> F["Construct simulation metabolome matrix M"]
-    F --> G["Construct simulation metabolic-potential matrix S"]
-    G --> H["S matrix suitable as input for the simulation experiments"]
+    A["Retrieve bacterial KEGG organism codes"] --> B["Retrieve organism-associated KOs"]
+    B --> C["Construct KO-by-organism matrix"]
+
+    D["Compile the complete KO universe"] --> E["Retrieve KEGG KO–RXN associations"]
+    E --> F["Map KEGG reactions to metabolites"]
+    F --> G["Construct reusable KO-to-metabolite matrix M"]
+
+    C --> H["Combine organism KO profiles with M"]
+    G --> H
+    H --> I["Construct metabolic-potential matrix S_simulation"]
+    I --> J["S matrix suitable as input for simulation experiments"]
 ```
+### Manuscript–code map and manuscript–data map
+
+1. Retrieve the list of bacterial organisms represented in KEGG, together with their three- or four-letter KEGG organism codes. See the [KEGG REST API documentation](https://www.kegg.jp/kegg/docs/keggapi.html).
+
+2. Use each KEGG organism code to query the KEGG genomic resource and retrieve the corresponding organism-specific gene–KO associations. [View the Perl retrieval script](https://github.com/persicomaria/deconvolve_msmp/blob/main/Scripts/getKEGGurlBySpeciesAbbrWithManagementOfError.pl).
+
+3. Manage unsuccessful or incomplete KEGG requests and retain the organism codes for which functional information was successfully retrieved. Error handling and retrieval are implemented in [`getKEGGurlBySpeciesAbbrWithManagementOfError.pl`](https://github.com/persicomaria/deconvolve_msmp/blob/main/Scripts/getKEGGurlBySpeciesAbbrWithManagementOfError.pl).
+
+4. Parse the KEGG REST responses to obtain the KEGG Orthology identifiers associated with each successfully retrieved organism.
+
+5. Assemble the organism-to-KO reference, in which each KEGG organism code is associated with its retrieved KO repertoire.
+
+6. Construct the KO-by-organism matrix, whose rows represent KEGG Orthology identifiers and whose columns represent KEGG organisms.
+
+7. Query KEGG KO–RXN associations for the complete KO set, independently of
+   the organism-specific KO profiles.
+
+8. Map the associated KEGG reactions to their metabolites and construct the
+   reusable KO-to-metabolite matrix \(M\).
+
+9. Combine the organism-independent KO-to-metabolite matrix \(M\) with the
+    KO-by-organism matrix to construct the organism-specific bacterial
+    metabolic-potential matrix \(S_{\mathrm{simulation}}\).
+
+10. Retain the successfully constructed columns of \(S_{\mathrm{simulation}}\) as the realizable KEGG-derived microbial-program dictionary.
+
+11. Export \(S_{\mathrm{simulation}}\) as the input dictionary supplied to the simulation experiments. The generation and analysis of the simulated communities are documented in [View manuscript v1](https://zenodo.org/records/22546032).
+and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/CohortLevelAnalysis/0_CohortLevelDeconvolution.R)).
 
 ## Starting datasets and resources
 
