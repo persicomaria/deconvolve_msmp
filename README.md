@@ -211,15 +211,15 @@ flowchart TB
    the organism-specific KO profiles.
 
 8. Map the associated KEGG reactions to their metabolites and construct the
-   reusable KO-to-metabolite matrix \(M\).
+   reusable KO-to-metabolite matrix $\(M\)$.
 
 9. Combine the organism-independent KO-to-metabolite matrix \(M\) with the
     KO-by-organism matrix to construct the organism-specific bacterial
-    metabolic-potential matrix \(S_{\mathrm{simulation}}\).
+    metabolic-potential matrix $\(S_{\mathrm{simulation}}\)$.
 
-10. Retain the successfully constructed columns of \(S_{\mathrm{simulation}}\) as the realizable KEGG-derived microbial-program dictionary.
+10. Retain the successfully constructed columns of $\(S_{\mathrm{simulation}}\)$ as the realizable KEGG-derived microbial-program dictionary.
 
-11. Export \(S_{\mathrm{simulation}}\) as the input dictionary supplied to the simulation experiments. The generation and analysis of the simulated communities are documented in [View manuscript v1](https://zenodo.org/records/22546032).
+11. Export $\(S_{\mathrm{simulation}}\)$ as the input dictionary supplied to the simulation experiments. The generation and analysis of the simulated communities are documented in [View manuscript v1](https://zenodo.org/records/22546032).
 and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/CohortLevelAnalysis/0_CohortLevelDeconvolution.R)).
 
 ## Starting datasets and resources
