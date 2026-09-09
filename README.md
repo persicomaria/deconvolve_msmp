@@ -85,6 +85,22 @@ flowchart TB
         AB --> AC
     end
 ```
+## MANUSCRIPT CODE/DATA MAP
+1. Obtain publicly available species-level compositional profiles for CRC and healthy samples.
+2. Compile the microbial species occurring across the cohort.
+3. Search for corresponding strain-level models in AGORA.
+4. Resolve ambiguous species-to-strain matches through a biocuration-guided best-match strategy.
+5. Export the curated species-to-strain mapping as an Excel table.
+6. Use the selected strain identifiers to acquire their proteomes.
+7. Functionally annotate the acquired proteomes.
+8. Construct the KO-by-strain matrix.
+9. Construct the metabolome matrix (M).
+10. Construct the bacterial metabolic-potential matrix (S).
+11. Identify the microbial programs successfully represented in the realized (S) matrix.
+12. Return to the species-level relative-abundance vector for each sample (see 1.).
+Translate the observed species into the curated strain identifiers using the (Excel) mapping table.
+13. Compute COMMON, the intersection between the mapped strain identifiers and the columns available in (S).
+14. Construct the sample-specific metabolic profile.[View the R script](Scripts/derive_reorderedDF2dcvltn.R)
 
 ## KEGG-derived simulation input
 
