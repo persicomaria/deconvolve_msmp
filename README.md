@@ -20,7 +20,8 @@ This repository documents two related input-generation workflows:
 1. construction of a microbial-program dictionary representative of a CRC-associated microbiome cohort and its association with observed relative-abundance profiles; and
 2. construction of the KEGG-derived metabolic-potential matrix used as the microbial-program dictionary in the simulation experiments.
 
-The simulation experiments themselves are described in a separate repository. Here, the simulation branch ends with derivation of its input matrix, \(S_{\mathrm{simulation}}\).
+The simulation experiments themselves are described in a separate repository. Here, the simulation branch ends with derivation of its input matrix,
+$S_{\mathrm{simulation}}$.
 
 ## CRC-associated cohort dictionary
 
@@ -127,27 +128,31 @@ flowchart TB
 <a id="sample-to-s-association"></a>
 
 > [!NOTE]
-> Because proteome acquisition or functional annotation may fail for some selected strains, the realized \(S\) matrix can contain fewer organisms than the curated mapping table.
+> Because proteome acquisition or functional annotation may fail for some
+> selected strains, the realized $S$ matrix can contain fewer organisms than
+> the curated mapping table.
 >
-> Each observed sample is therefore associated with \(S\) using
+> Each observed sample is therefore associated with $S$ using
 >
-> \[
+> $$
 > C_j =
 > \{\text{mapped strains in sample }j\}
 > \cap
 > \{\text{columns available in }S\},
-> \]
+> $$
 >
 > followed by
 >
-> \[
-> \mathbf d_j =
-> \mathbf S_{[:,C_j]}
-> \mathbf a_{[C_j,j]}.
-> \]
+> $$
+> \mathbf{d}_j =
+> \mathbf{S}_{[:,C_j]}
+> \mathbf{a}_{[C_j,j]}.
+> $$
 >
-> Here, \(\mathbf a_j\) is the relative-abundance vector of sample \(j\), \(C_j\) is represented by `COMMON` in the implementation, and \(\mathbf d_j\) is the resulting target metabolic profile.
-
+> Here, $\mathbf{a}_j$ is the relative-abundance vector of sample $j$,
+> $C_j$ is represented by `COMMON` in the implementation, and
+> $\mathbf{d}_j$ is the resulting d vector metabolic profile.
+> 
 ## Authors
 
 Persico, M., De Canditis, D., & Budinska, E.
