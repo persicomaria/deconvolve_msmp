@@ -89,7 +89,7 @@ flowchart TB
         AB --> AC
     end
 ```
-## MANUSCRIPT CODE MAP; MANUSCRIPT DATA MAP
+## ORDERED STEPS AS DESCRIBED IN THE MANUSCRIPT  
 1. Obtain publicly available species-level compositional profiles for CRC and healthy samples.
 2. Compile the microbial species occurring across the cohort.
 3. Search for corresponding strain-level models in AGORA.
@@ -100,11 +100,76 @@ flowchart TB
 8. Construct the KO-by-strain matrix.
 9. Construct the metabolome matrix (M).
 10. Construct the bacterial metabolic-potential matrix (S).
-11. Identify the microbial programs successfully represented in the realized (S) matrix.[View S matrix used for CRC reconstruction framework ](Data/newSmatrix18Sept2025YesFilterForLowCurrencyMetabNoDupl.rda)
+11. Identify the microbial programs successfully represented in the realized (S) matrix.
 12. Return to the species-level relative-abundance vector for each sample (see 1.).
 Translate the observed species into the curated strain identifiers using the (Excel) mapping table.
 13. Compute COMMON, the intersection between the mapped strain identifiers and the columns available in (S).
-14. Construct the sample-specific metabolic profile.[View the R script](Scripts/derive_reorderedDF2dcvltn.R)
+14. Construct the sample-specific metabolic profile.
+
+## Manuscript–code map and manuscript–data map according to mermaid blocks
+
+1. **Public compositional data**
+
+   1. Obtain publicly available species-level compositional profiles for CRC
+      and healthy samples.
+   2. Compile the microbial species occurring across the cohort.
+
+2. **Species-to-strain mapping**
+
+   1. Search for corresponding strain-level models in AGORA.
+   2. Resolve ambiguous species-to-strain matches through a
+      biocuration-guided best-match strategy.
+   3. Export the curated species-to-strain mapping as an Excel table.
+   4. Optionally organize the selected species, strains and Extra taxa in an
+      SQLite database.
+
+   **Associated data files:**
+
+   - [View the AGORA773 Excel file](data/external/AGORA773.xlsx)
+   - [View the species-to-strain mapping output](data/raw/wirbel2agora.xlsx)
+
+3. **Cohort microbial-program construction**
+
+   The complete implementation is available in the
+   [S-matrix-generating workflow](https://github.com/sumberovak/SmatGenerating/tree/main).
+
+   1. **Acquire the proteomes of the selected strains.**  
+      [View the proteome-acquisition workflow](https://github.com/sumberovak/SmatGenerating/tree/main/02_ProteomesDownload)
+
+   2. **Functionally annotate the acquired proteomes.**  
+      [View the proteome-annotation workflow](https://github.com/sumberovak/SmatGenerating/tree/main/03_ProteomesAnnotation)
+
+   3. **Construct the KO-by-strain matrix.**  
+      [View the KEGG-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/04_KEGGmatrix)
+
+   4. **Construct the metabolome matrix \(M\).**  
+      [View the metabolome-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/05_EMMmatrix)
+
+   5. **Construct the bacterial metabolic-potential matrix \(S\).**  
+      [View the \(S\)-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/06_DeriveSmatrix)
+
+   6. Identify the microbial programs successfully represented in the realized
+      \(S\) matrix.
+
+   **Associated output:**
+
+   - [View the \(S\) matrix used for CRC reconstruction](data/processed/newSmatrix18Sept2025YesFilterForLowCurrencyMetabNoDupl.rda)
+
+4. **Association with cohort abundances**
+
+   1. Return to the species-level relative-abundance vector for each sample.
+   2. Translate the observed species into curated strain identifiers using the
+      Excel mapping table.
+   3. Compute `COMMON`, the intersection between the mapped strain identifiers
+      and the columns available in \(S\).
+   4. Construct the sample-specific metabolic profile
+      \(\mathbf d_j=\mathbf S_{[:,C_j]}\mathbf a_{[C_j,j]}\).
+   5. Assemble the sample-specific \(\mathbf d_j\) vectors into the matrix
+      required by the chosen computational experimental design.
+
+   **Association code:**
+
+   - [View the sample-profile construction script](Scripts/derive_reorderedDF2dcvltn.R)
 
 ## KEGG-derived simulation input
 
