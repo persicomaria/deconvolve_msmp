@@ -22,16 +22,22 @@ This repository documents two related input-generation workflows:
 
 The simulation experiments themselves are described in a separate repository. Here, the simulation branch ends with derivation of its input matrix, \(S_{\mathrm{simulation}}\).
 
-## Workflow overview
+## CRC-associated cohort dictionary
+
+The empirical workflow begins with publicly available species-level compositional profiles. Species occurring in the cohort are mapped to strain-level AGORA models. When several AGORA strains match the same species, a biocuration-guided selection procedure is used to identify the strain considered most compatible with the human intestinal environment.
+
+The resulting Excel mapping table precedes all functional program construction. It supplies the strain identifiers used for proteome acquisition, functional annotation, KO-matrix construction, metabolome-matrix construction and, finally, construction of the bacterial metabolic-potential matrix \(S\). [See how sample abundances are associated with the realized \(S\) matrix.](#sample-to-s-association)
 
 ```mermaid
 flowchart TB
     subgraph DATA["1. Public compositional data"]
+        direction TB
         A["Public CRC cohort and sample identifiers"] --> B["Species-level relative-abundance profiles"]
         B --> C["Compile species occurring in the cohort"]
     end
 
     subgraph MAP["2. Species-to-strain mapping"]
+        direction TB
         C --> D["Search species against AGORA models"]
         D --> E{"Candidate strain models"}
         E -->|None| F["Leave species unmapped"]
@@ -44,6 +50,7 @@ flowchart TB
     end
 
     subgraph BUILD["3–6. Cohort microbial-program construction"]
+        direction TB
         K --> L["Proteome acquisition"]
         L --> M["Proteome functional annotation"]
         M --> N["KO-by-strain matrix"]
@@ -58,37 +65,25 @@ flowchart TB
     end
 
     subgraph APPLY["7. Association with cohort abundances"]
-        X --> Y["Align abundances with available programs"]
-        Y --> Z["Compute each community profile: d = S_COMMON × w_COMMON"]
+        direction TB
+        B --> T["Read each sample abundance vector"]
+        K --> U["Map species to curated strain identifiers"]
+        T --> U
 
+        U --> V["Mapped strain abundances"]
+        S --> W["Programs available in S"]
+        V --> X["COMMON = mapped strains ∩ columns of S"]
+        W --> X
+
+        X --> Y["Align abundances with available programs"]
+        Y --> Z["Compute each profile: d = S_COMMON × w_COMMON"]
         Z --> AA["CRC sample d vectors"]
         Z --> AB["Healthy sample d vectors"]
 
-        AA --> AC["Matrix D = [d₁, ..., dₙ] of community-level metabolic profiles"]
+        AA --> AC["Matrix of d vectors suitable for the chosen computational experimental design"]
         AB --> AC
-
-        AC --> AD["Input suitable for the chosen computational experimental design"]
     end
-
-    subgraph KEGG["Simulation input: KEGG-derived microbial programs"]
-        BA["Retrieve bacterial KEGG organism codes"] --> BB["Query KEGG genomic records"]
-        BB --> BC["Retrieve KOs associated with each organism"]
-        BC --> BD["Assemble organism-to-KO reference"]
-        BD --> BE["Construct KO-by-organism matrix"]
-        BE --> BF["Construct metabolome matrix M_simulation"]
-        BF --> BG["Construct metabolic-potential matrix S_simulation"]
-    end
-
-        AD --> AE["CRC-cohort computational input"]
-        BH --> BI["Simulation computational input"]
 ```
-
-## CRC-associated cohort dictionary
-
-The empirical workflow begins with publicly available species-level compositional profiles. Species occurring in the cohort are mapped to strain-level AGORA models. When several AGORA strains match the same species, a biocuration-guided selection procedure is used to identify the strain considered most compatible with the human intestinal environment.
-
-The resulting Excel mapping table precedes all functional program construction. It supplies the strain identifiers used for proteome acquisition, functional annotation, KO-matrix construction, metabolome-matrix construction and, finally, construction of the bacterial metabolic-potential matrix \(S\). [See how sample abundances are associated with the realized \(S\) matrix.](#sample-to-s-association)
-
 
 ## KEGG-derived simulation input
 
@@ -97,6 +92,17 @@ The microbial-program dictionary used as input to the simulation experiments was
 Bacterial KEGG organism codes were retrieved and used to query the genomic component of KEGG. For each organism code, the associated KEGG Orthology identifiers were collected programmatically. The resulting organism-to-KO reference was converted into a KO-by-organism matrix and processed through the same downstream matrix-construction logic used to derive the metabolome matrix and bacterial metabolic-potential matrix.
 
 The final output of this branch is \(S_{\mathrm{simulation}}\), whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
+
+```mermaid
+flowchart TB
+    A["Retrieve bacterial KEGG organism codes"] --> B["Query KEGG genomic records"]
+    B --> C["Retrieve KOs associated with each organism"]
+    C --> D["Assemble organism-to-KO reference"]
+    D --> E["Construct KO-by-organism matrix"]
+    E --> F["Construct simulation metabolome matrix M"]
+    F --> G["Construct simulation metabolic-potential matrix S"]
+    G --> H["S matrix suitable as input for the simulation experiments"]
+```
 
 ## Starting datasets and resources
 
@@ -108,15 +114,14 @@ The final output of this branch is \(S_{\mathrm{simulation}}\), whose columns re
    Gupta V.K. et al. *A predictive index for health status using species-level gut microbiome profiling.*  
    Repository: [GMHI_2020](https://github.com/jaeyunsung/GMHI_2020/)
 
-3. **AGORA human gut microbial reconstructions**
-   Magnúsdóttir S. et al. *Generation of genome-scale metabolic reconstructions for 773 members of the human gut microbiota.*
-   DOI: [10.1038/nbt.3703](https://doi.org/10.1038/nbt.3703)
-   (This release for AGORA strain-level genome-scale metabolic reconstructions were used for species-to-strain mapping in the empirical cohort workflow.)
+3. **AGORA human gut microbial reconstructions**  
+   Magnúsdóttir S. et al. *Generation of genome-scale metabolic reconstructions for 773 members of the human gut microbiota.*  
+   DOI: [10.1038/nbt.3703](https://doi.org/10.1038/nbt.3703)  
+   This AGORA release was used for species-to-strain mapping in the empirical cohort workflow.
 
 4. **KEGG Orthology and genome annotation resource**  
-
-   Kanehisa M. et al. KEGG as a reference resource for gene and protein annotation.
-   DOI: 10.1093/nar/gkv1070
+   Kanehisa M. et al. *KEGG as a reference resource for gene and protein annotation.*  
+   DOI: [10.1093/nar/gkv1070](https://doi.org/10.1093/nar/gkv1070)  
    KEGG organism identifiers and their associated KO annotations were used to construct the microbial-program dictionary supplied to the simulation experiments.
 
 <a id="sample-to-s-association"></a>
@@ -143,7 +148,6 @@ The final output of this branch is \(S_{\mathrm{simulation}}\), whose columns re
 >
 > Here, \(\mathbf a_j\) is the relative-abundance vector of sample \(j\), \(C_j\) is represented by `COMMON` in the implementation, and \(\mathbf d_j\) is the resulting target metabolic profile.
 
-
 ## Authors
 
 Persico, M., De Canditis, D., & Budinska, E.
@@ -160,6 +164,11 @@ Last updated: 2026-09-09
 If you use this repository, please cite:
 
 Persico, M., De Canditis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. [https://doi.org/10.5281/zenodo.22546032](https://doi.org/10.5281/zenodo.22546032)
+
+## License
+
+MIT
+
 
 ## License
 
