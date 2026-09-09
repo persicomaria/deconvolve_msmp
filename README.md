@@ -89,7 +89,7 @@ flowchart TB
         AB --> AC
     end
 ```
-## ORDERED STEPS AS DESCRIBED IN THE MANUSCRIPT  
+## Ordered steps as described in the manuscript  
 1. Obtain publicly available species-level compositional profiles for CRC and healthy samples.
 2. Compile the microbial species occurring across the cohort.
 3. Search for corresponding strain-level models in AGORA.
@@ -206,7 +206,7 @@ flowchart TB
 5. Assemble the organism-to-KO reference, in which each KEGG organism code is associated with its retrieved KO repertoire.
 
 6. Construct the KO-by-organism matrix, whose rows represent KEGG Orthology identifiers and whose columns represent KEGG organisms.
-
+[![DOI](https://zenodo.org/badge/DOI/10.6084/m9.figshare.33497938.svg)](https://doi.org/10.6084/m9.figshare.33497938)
 7. Query KEGG KO–RXN associations for the complete KO set, independently of
    the organism-specific KO profiles.
 
