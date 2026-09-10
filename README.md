@@ -244,6 +244,16 @@ and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvign
 
 <a id="sample-to-s-association"></a>
 
+
+## Work in Progress: expansion of initial optional SQLite db design
+
+
+<p align="center">
+  <!-- Main paper figure goes here -->
+  <img src="figures/sqliteDBoptional.png" width="950"/>
+</p>
+
+
 > [!NOTE]
 > Because proteome acquisition or functional annotation may fail for some
 > selected strains, the realized $S$ matrix can contain fewer organisms than
