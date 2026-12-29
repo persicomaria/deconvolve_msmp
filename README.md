@@ -301,8 +301,9 @@ Last updated: 2026-09-09
 
 If you use this repository, please cite:
 
-Persico, M., De Canditiis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. [https://doi.org/10.5281/zenodo.22546032](https://doi.org/10.5281/zenodo.22546032)
+Maria Persico, Daniela De Canditiis, Kateřina Šumberová, Eva Budinská (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. <https://doi.org/10.5281/zenodo.25198835>
 
+Paper reference: manuscript submitted.
 ## License
 
 MIT
