@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://github.com/persicomaria/deconvolve_FULLvignette">
+    <img src="figures/msmp_logo.png" width="750" alt="msmp: microbiome specific metabolic potential"/>
+  </a>
+</p>
+
 # Microbiome (Person)-Specific Metabolic Potential
 
 ## Scientific motivation
@@ -21,14 +27,14 @@ This repository documents two input-generation workflows:
    
 2. construction of the KEGG-derived metabolic-potential matrix used as the microbial-program dictionary in the simulation experiments. The relative-abundance profiles
 here are synthetic community. The generation of synthetic communities, construction of the simulation scenarios, and evaluation criteria are described at [View manuscript v1](https://zenodo.org/records/22546032).
-The implementation of the simulation experiments themselves are described in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/CohortLevelAnalysis/0_CohortLevelDeconvolution.R)). Here, the simulation branch ends with derivation of its input matrix,
+The implementation of the simulation experiments themselves are described in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/0_ResultsSimulation/01_Simulations.md). Here, the simulation branch ends with derivation of its input matrix,
 $S_{\mathrm{simulation}}$.
 
 ## CRC-associated cohort dictionary
 
 The empirical workflow begins with publicly available species-level compositional profiles. Species occurring in the cohort are mapped to strain-level AGORA models. When several AGORA strains match the same species, a biocuration-guided selection procedure is used to identify the strain considered most compatible with the human intestinal environment.
 
-The resulting Excel mapping table precedes all functional program construction. It supplies the strain identifiers used for proteome acquisition, functional annotation, KO-matrix construction, metabolome-matrix construction and, finally, construction of the bacterial metabolic-potential matrix \(S\). [See how sample abundances are associated with the realized \(S\) matrix.](#sample-to-s-association)
+The resulting Excel mapping table precedes all functional program construction. It supplies the strain identifiers used for proteome acquisition, functional annotation, KO-matrix construction, metabolome-matrix construction and, finally, construction of the bacterial metabolic-potential matrix $S$. [See how sample abundances are associated with the realized $S$ matrix.](#sample-to-s-association)
 
 ```mermaid
 flowchart TB
@@ -125,8 +131,8 @@ Translate the observed species into the curated strain identifiers using the (Ex
 
    **Associated data files:**
 
-   - [View the AGORA773 Excel file](data/external/AGORA773.xlsx)
-   - [View the species-to-strain mapping output](data/raw/wirbel2agora.xlsx)
+   - [View the AGORA773 table (sheet "Agora773 table")](Data/wirbelCohort_extras_dictionaryOfAdmissibleTaxaEdit.xlsx)
+   - [View the species-to-strain mapping output](Data/wirbelCohort_strainsResolutionSent2MicrobeAnnotator_noDuplications.xlsx)
 
 3. **Cohort microbial-program construction**
 
@@ -142,18 +148,18 @@ Translate the observed species into the curated strain identifiers using the (Ex
    3. **Construct the KO-by-strain matrix.**  
       [View the KEGG-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/04_KEGGmatrix)
 
-   4. **Construct the metabolome matrix \(M\).**  
+   4. **Construct the metabolome matrix $M$.**  
       [View the metabolome-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/05_EMMmatrix)
 
-   5. **Construct the bacterial metabolic-potential matrix \(S\).**  
-      [View the \(S\)-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/06_DeriveSmatrix)
+   5. **Construct the bacterial metabolic-potential matrix $S$.**  
+      [View the S-matrix workflow](https://github.com/sumberovak/SmatGenerating/tree/main/06_DeriveSmatrix)
 
    6. Identify the microbial programs successfully represented in the realized
-      \(S\) matrix.
+      $S$ matrix.
 
    **Associated output:**
 
-   - [View the \(S\) matrix used for CRC reconstruction](data/processed/newSmatrix18Sept2025YesFilterForLowCurrencyMetabNoDupl.rda)
+   - [View the S matrix used for CRC reconstruction](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/data/newSmatrix18Sept2025YesFilterForLowCurrencyMetabNoDupl.rda)
 
 4. **Association with cohort abundances**
 
@@ -161,10 +167,10 @@ Translate the observed species into the curated strain identifiers using the (Ex
    2. Translate the observed species into curated strain identifiers using the
       Excel mapping table.
    3. Compute `COMMON`, the intersection between the mapped strain identifiers
-      and the columns available in \(S\).
+      and the columns available in $S$.
    4. Construct the sample-specific metabolic profile
-      \(\mathbf d_j=\mathbf S_{[:,C_j]}\mathbf a_{[C_j,j]}\).
-   5. Assemble the sample-specific \(\mathbf d_j\) vectors into the matrix
+      $\mathbf d_j=\mathbf S_{[:,C_j]}\mathbf a_{[C_j,j]}$.
+   5. Assemble the sample-specific $\mathbf d_j$ vectors into the matrix
       required by the chosen computational experimental design.
 
    **Association code:**
@@ -177,7 +183,7 @@ The microbial-program dictionary used as input to the simulation experiments was
 
 Bacterial KEGG organism codes were retrieved and used to query the genomic component of KEGG. For each organism code, the associated KEGG Orthology identifiers were collected programmatically. The resulting organism-to-KO reference was converted into a KO-by-organism matrix and processed through the same downstream matrix-construction logic used to derive the metabolome matrix and bacterial metabolic-potential matrix.
 
-The final output of this branch is $\(S_{\mathrm{simulation}}\)$, whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
+The final output of this branch is $S_{\mathrm{simulation}}$, whose columns represent KEGG-derived microbial programs. This matrix is the input dictionary used by the simulation framework. The generation of simulated communities and the robustness experiments performed with this dictionary are outside the scope of this repository.
 
 ```mermaid
 flowchart TB
@@ -211,16 +217,16 @@ flowchart TB
    the organism-specific KO profiles.
 
 8. Map the associated KEGG reactions to their metabolites and construct the
-   reusable KO-to-metabolite matrix $\(M\)$.
+   reusable KO-to-metabolite matrix $M$.
 
-9. Combine the organism-independent KO-to-metabolite matrix \(M\) with the
+9. Combine the organism-independent KO-to-metabolite matrix $M$ with the
     KO-by-organism matrix to construct the organism-specific bacterial
-    metabolic-potential matrix $\(S_{\mathrm{simulation}}\)$.
+    metabolic-potential matrix $S_{\mathrm{simulation}}$.
 
-10. Retain the successfully constructed columns of $\(S_{\mathrm{simulation}}\)$ as the realizable KEGG-derived microbial-program dictionary.
+10. Retain the successfully constructed columns of $S_{\mathrm{simulation}}$ as the realizable KEGG-derived microbial-program dictionary.
 
-11. Export $\(S_{\mathrm{simulation}}\)$ as the input dictionary supplied to the simulation experiments. The generation and analysis of the simulated communities are documented in [View manuscript v1](https://zenodo.org/records/22546032).
-and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/CohortLevelAnalysis/0_CohortLevelDeconvolution.R)).
+11. Export $S_{\mathrm{simulation}}$ as the input dictionary supplied to the simulation experiments. The generation and analysis of the simulated communities are documented in [View manuscript v1](https://zenodo.org/records/22546032).
+and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvignette/blob/main/docs/0_ResultsSimulation/01_Simulations.md).
 
 ## Starting datasets and resources
 
@@ -295,7 +301,7 @@ Last updated: 2026-09-09
 
 If you use this repository, please cite:
 
-Persico, M., De Canditis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. [https://doi.org/10.5281/zenodo.22546032](https://doi.org/10.5281/zenodo.22546032)
+Persico, M., De Canditiis, D., & Budinska, E. (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. [https://doi.org/10.5281/zenodo.22546032](https://doi.org/10.5281/zenodo.22546032)
 
 ## License
 
