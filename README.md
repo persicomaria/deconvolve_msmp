@@ -140,7 +140,8 @@ Translate the observed species into the curated strain identifiers using the (Ex
    [S-matrix-generating workflow](https://github.com/sumberovak/SmatGenerating/tree/main).
 
    1. **Acquire the proteomes of the selected strains.**  
-      [View the proteome-acquisition workflow](https://github.com/sumberovak/SmatGenerating/tree/main/02_ProteomesDownload)
+      [View the proteome-acquisition workflow](https://github.com/sumberovak/SmatGenerating/tree/main/02_ProteomesDownload)  
+      To get the exact proteomes used here, see [Download the archived proteomes](#download-the-proteomes).
 
    2. **Functionally annotate the acquired proteomes.**  
       [View the proteome-annotation workflow](https://github.com/sumberovak/SmatGenerating/tree/main/03_ProteomesAnnotation)
@@ -248,6 +249,30 @@ and in [Simulation workflow](https://github.com/persicomaria/deconvolve_FULLvign
    DOI: [10.1093/nar/gkv1070](https://doi.org/10.1093/nar/gkv1070)  
    KEGG organism identifiers and their associated KO annotations were used to construct the microbial-program dictionary supplied to the simulation experiments.
 
+5. **Archived proteomes of the 314 taxa in the example $S$ matrix**  
+   DOI: [10.5281/zenodo.25797004](https://doi.org/10.5281/zenodo.25797004)  
+   See [Download the archived proteomes](#download-the-proteomes).
+
+<a id="download-the-proteomes"></a>
+
+## Download the archived proteomes
+
+The proteomes (FASTA) of the 314 taxa in the example $S$ matrix are archived on Zenodo: [10.5281/zenodo.25797004](https://doi.org/10.5281/zenodo.25797004). From the main folder of this repository, run:
+
+```bash
+bash Scripts/2_GetTheProteomes/download_proteomes.sh
+```
+
+The script downloads the archive (about 263 MB), verifies its checksum, and unpacks it into `Data/proteomes/`:
+
+- `fasta/output.<id>.fasta`: one file per taxon;
+- `proteome_manifest.tsv`: ID, taxon, number of proteins, MD5 and annotation release of each file.
+
+It needs `bash`, `curl`, `tar` and `md5sum`. If the download is interrupted, run the script again to resume it.
+
+> [!NOTE]
+> The proteomes were downloaded from NCBI by taxonomy ID, with some from UniProt, in 2022 (291) and 2024 (23). They are archived as used, because the source databases have since changed. Some files contain proteins from several genomes of the same species.
+
 <a id="sample-to-s-association"></a>
 
 
@@ -304,6 +329,7 @@ If you use this repository, please cite:
 Maria Persico, Daniela De Canditiis, Kateřina Šumberová, Eva Budinská (2026). *microbiomeDeconvolution: reference-guided reconstruction of microbial communities towards a target metabolic potential*. Zenodo. <https://doi.org/10.5281/zenodo.25198835>
 
 Paper reference: manuscript submitted.
+
 ## License
 
 MIT
